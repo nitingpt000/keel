@@ -1,0 +1,133 @@
+import path from "node:path";
+import { promises as fs } from "node:fs";
+import * as p from "@clack/prompts";
+import pc from "picocolors";
+import {
+  resolveConfig,
+  ChangeManifest,
+  GENERATED_BY,
+  type KeelConfigInput,
+  type EmitContext,
+} from "@keel/core";
+import { scaffoldEmitter } from "@keel/blueprints";
+import { githubCiEmitter } from "@keel/ci-github";
+import { claudeEmitter } from "@keel/ai-claude";
+import { applyCapabilities, DEFAULT_CAPABILITIES } from "@keel/capabilities";
+import { applyManifest } from "../apply.js";
+
+export interface CreateOptions {
+  framework?: KeelConfigInput["framework"];
+  monorepo?: string;
+  ci?: string;
+  deploy?: string;
+  ai?: string;
+  yes?: boolean;
+  dryRun?: boolean;
+}
+
+export async function createCommand(nameArg: string | undefined, opts: CreateOptions): Promise<void> {
+  p.intro(pc.bgCyan(pc.black(" keel create ")));
+
+  const nonInteractive = opts.yes === true;
+
+  const name =
+    nameArg ??
+    (nonInteractive
+      ? "keel-app"
+      : ((await p.text({
+          message: "Project name?",
+          placeholder: "acme-portal",
+          defaultValue: "keel-app",
+        })) as string));
+
+  if (p.isCancel(name)) return void p.cancel("Cancelled.");
+
+  const framework =
+    opts.framework ??
+    (nonInteractive
+      ? "vite-react"
+      : ((await p.select({
+          message: "Framework?",
+          initialValue: "vite-react",
+          options: [
+            { value: "vite-react", label: "Vite + React (default)" },
+            { value: "next", label: "Next.js" },
+            { value: "remix", label: "Remix" },
+            { value: "astro", label: "Astro" },
+          ],
+        })) as KeelConfigInput["framework"]));
+  if (p.isCancel(framework)) return void p.cancel("Cancelled.");
+
+  const ai =
+    opts.ai ??
+    (nonInteractive
+      ? "claude"
+      : ((await p.select({
+          message: "Which AI assistant do you use?",
+          initialValue: "claude",
+          options: [
+            { value: "claude", label: "Claude Code (CLAUDE.md, skills, subagents, hooks)" },
+            { value: "agnostic", label: "Tool-neutral (AGENTS.md only) — later phase" },
+            { value: "none", label: "None" },
+          ],
+        })) as string));
+  if (p.isCancel(ai)) return void p.cancel("Cancelled.");
+
+  const deploy = opts.deploy ?? "s3-cloudfront";
+
+  const input: KeelConfigInput = {
+    name,
+    framework: framework as KeelConfigInput["framework"],
+    monorepo: { tool: (opts.monorepo as "turbo") ?? "turbo" },
+    ci: { provider: (opts.ci as "github") ?? "github" },
+    deploy: { target: deploy as "s3-cloudfront", auth: "oidc" },
+    ai: { assistant: ai as "claude" },
+    standards: { bundleBudget: { "apps/web": "180kb" } },
+  };
+
+  const config = resolveConfig([input]);
+  const targetDir = path.resolve(process.cwd(), name);
+
+  // Guard: don't clobber a non-empty directory.
+  try {
+    const entries = await fs.readdir(targetDir);
+    if (entries.length > 0 && !opts.dryRun) {
+      p.cancel(`Directory ${pc.yellow(name)} already exists and is not empty.`);
+      return;
+    }
+  } catch {
+    /* fresh dir — good */
+  }
+
+  const manifest = new ChangeManifest(targetDir, GENERATED_BY);
+  const ctx: EmitContext = { root: targetDir, config, manifest };
+
+  const s = p.spinner();
+  s.start("Planning scaffold, standards, CI, and AI guardrails");
+  await scaffoldEmitter.emit(ctx);
+  await applyCapabilities(ctx, [...DEFAULT_CAPABILITIES]); // eslint + prettier + changesets
+  if (config.ci.provider === "github") await githubCiEmitter.emit(ctx);
+  if (config.ai.assistant === "claude") await claudeEmitter.emit(ctx);
+  s.stop("Plan ready");
+
+  console.log("");
+  await applyManifest(manifest, {
+    dryRun: opts.dryRun === true,
+    command: "create",
+    now: new Date().toISOString(),
+  });
+
+  if (!opts.dryRun) {
+    p.note(
+      [
+        `cd ${name}`,
+        "pnpm install",
+        "pnpm format     # format the generated files with Prettier",
+        "pnpm dev        # http://localhost:5173",
+        "keel check      # run the gates locally (lint, types, tests, secrets)",
+      ].join("\n"),
+      "Next steps",
+    );
+  }
+  p.outro(pc.green("Done — CI gates and AI guardrails derive from the same fe.config.ts."));
+}
