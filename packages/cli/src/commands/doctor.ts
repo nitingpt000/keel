@@ -79,6 +79,9 @@ export async function doctorCommand(_opts: { fix?: boolean }): Promise<void> {
         { label: ".env git-ignored", pass: /(^|\n)\.env(\s|\n|$)/.test(gitignore) || gitignore.includes(".env\n") || gitignore.includes(".env.*"), fix: "add `.env` to .gitignore" },
         { label: ".env.example present", pass: await exists(root, ".env.example"), fix: "run `keel create` or add .env.example" },
         { label: "gitleaks CI gate", pass: qualityYml.includes("gitleaks"), fix: "run `keel ci github` (adds the secret-scan gate)" },
+        ...(config.security.sbom === "cyclonedx"
+          ? [{ label: "CycloneDX SBOM gate", pass: qualityYml.includes("cdxgen"), fix: "run `keel ci github` (adds the SBOM supply-chain gate)" }]
+          : []),
         { label: "no hardcoded secrets", pass: secretFindings.length === 0, fix: secretFindings.length ? `remove secrets: ${secretFindings.map((f) => `${f.file}:${f.line}`).join(", ")}` : "" },
       ],
     },
