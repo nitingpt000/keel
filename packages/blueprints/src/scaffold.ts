@@ -127,7 +127,11 @@ keel check      # run every local gate (same as CI)
 ## What's wired
 - **App:** ${config.framework} (bundle budget ${budget}).
 - **CI:** ${config.ci.provider} — quality gates + ${config.deploy.auth} deploy.
-- **AI:** ${config.ai.assistant === "none" ? "not configured" : `${config.ai.assistant} guardrails in \`.claude/\``}.
+- **AI:** ${
+    config.ai.assistant === "none"
+      ? "not configured"
+      : `${config.ai.assistant} guardrails in \`${config.ai.assistant === "cursor" ? ".cursor/rules/" : ".claude/"}\``
+  }.
 - **Security:** secret scanning (${config.security.secretScan}), \`.env\` git-ignored.
 `,
   );

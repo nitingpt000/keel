@@ -12,6 +12,7 @@ import {
 import { scaffoldEmitter } from "@keel/blueprints";
 import { githubCiEmitter } from "@keel/ci-github";
 import { claudeEmitter } from "@keel/ai-claude";
+import { cursorEmitter } from "@keel/ai-cursor";
 import { applyCapabilities, DEFAULT_CAPABILITIES } from "@keel/capabilities";
 import { applyManifest } from "../apply.js";
 
@@ -67,6 +68,7 @@ export async function createCommand(nameArg: string | undefined, opts: CreateOpt
           initialValue: "claude",
           options: [
             { value: "claude", label: "Claude Code (CLAUDE.md, skills, subagents, hooks)" },
+            { value: "cursor", label: "Cursor (.cursor/rules/*.mdc derived from the policy set)" },
             { value: "agnostic", label: "Tool-neutral (AGENTS.md only) — later phase" },
             { value: "none", label: "None" },
           ],
@@ -108,6 +110,7 @@ export async function createCommand(nameArg: string | undefined, opts: CreateOpt
   await applyCapabilities(ctx, [...DEFAULT_CAPABILITIES]); // eslint + prettier + changesets
   if (config.ci.provider === "github") await githubCiEmitter.emit(ctx);
   if (config.ai.assistant === "claude") await claudeEmitter.emit(ctx);
+  if (config.ai.assistant === "cursor") await cursorEmitter.emit(ctx);
   s.stop("Plan ready");
 
   console.log("");

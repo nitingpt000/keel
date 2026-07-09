@@ -27,7 +27,7 @@ program
   .option("--monorepo <tool>", "turbo | nx | lerna | none")
   .option("--ci <provider>", "github | gitlab | azure")
   .option("--deploy <target>", "s3-cloudfront | vercel | netlify | cloudflare | k8s | none")
-  .option("--ai <tool>", "claude | agnostic | none")
+  .option("--ai <tool>", "claude | cursor | agnostic | none")
   .option("--yes", "non-interactive; accept defaults for every prompt")
   .option("--dry-run", "preview changes without writing")
   .action(createCommand);
@@ -57,6 +57,7 @@ program
   .command("ai")
   .description("(Re)generate AI-assistant config from the resolved policy set")
   .argument("<tool>", "claude | cursor")
+  .addHelpText("after", "\n  claude → CLAUDE.md + .claude/ (skills, subagents, hooks)\n  cursor → .cursor/rules/*.mdc derived from the policy set")
   .option("--dry-run", "preview changes without writing")
   .action(aiCommand);
 
