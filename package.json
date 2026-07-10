@@ -15,6 +15,9 @@
     "test": "turbo run test",
     "lint": "turbo run lint",
     "keel": "node packages/cli/dist/index.js",
+    "docs:dev": "pnpm --filter @keel/docs docs:dev",
+    "docs:build": "pnpm --filter @keel/docs docs:build",
+    "docs:gen": "pnpm --filter @keel/docs docs:gen",
     "clean": "turbo run clean && rimraf node_modules/.cache"
   },
   "devDependencies": {
