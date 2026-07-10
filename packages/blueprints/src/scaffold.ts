@@ -40,7 +40,10 @@ export function renderScaffold(ctx: EmitContext): ScaffoldFile[] {
           test: "turbo run test",
           lint: "turbo run lint",
           typecheck: "turbo run typecheck",
-          check: "keel check",
+          // Self-contained so it works right after `pnpm install`, before the
+          // keel CLI is installed. Install keel (`npm i -g keel`) for the full
+          // `keel check` (adds secret scanning), `keel doctor`, and generators.
+          check: "pnpm run lint && pnpm run typecheck && pnpm run test",
         },
         devDependencies: {
           turbo: "^2.3.3",
@@ -121,8 +124,11 @@ assistant's guardrails all derive from \`fe.config.ts\`.
 \`\`\`bash
 pnpm install
 pnpm dev        # http://localhost:5173
-keel check      # run every local gate (same as CI)
+pnpm check      # run the local gates (lint, types, tests)
 \`\`\`
+
+Install the Keel CLI (\`npm i -g keel\`) for the full workflow — \`keel check\`
+(adds secret scanning), \`keel doctor\`, \`keel g component\`, and \`keel upgrade\`.
 
 ## What's wired
 - **App:** ${config.framework} (bundle budget ${budget}).
