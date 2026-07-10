@@ -120,3 +120,13 @@ S3+CloudFront pipeline, the full Claude Code setup, the **Cursor adapter**
 upgrades**.
 
 Not yet: multi-provider CI and SBOM gate wiring (v0.3), and preset publishing (v0.4).
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for dev setup,
+the changeset flow, and conventions, and our [Code of Conduct](CODE_OF_CONDUCT.md).
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+## License
+
+[Apache License 2.0](LICENSE) © nitingpt000. See [NOTICE](NOTICE) for attribution.

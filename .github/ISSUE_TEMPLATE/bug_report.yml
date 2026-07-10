@@ -1,0 +1,62 @@
+name: Bug report
+description: Report something that isn't working as expected in Keel
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug! Please fill out the details below.
+        For security issues, do **not** use this form — see [SECURITY.md](../blob/main/SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+      placeholder: When I run `keel …`, I expected … but got …
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands and, if relevant, the `fe.config.ts` you used.
+      placeholder: |
+        1. `keel create demo --yes`
+        2. `keel check`
+        3. …
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: keel-version
+    attributes:
+      label: Keel version
+      description: Output of `keel --version`.
+      placeholder: "0.x.y"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js & package manager
+      description: Output of `node -v` and `pnpm -v`.
+      placeholder: "node v20.x, pnpm 11.x"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output / logs
+      description: Paste any error output. Redact secrets.
+      render: shell
