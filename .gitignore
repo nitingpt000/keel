@@ -10,3 +10,10 @@ coverage/
 !.env.example
 .keel/cache/
 demo/
+
+# keel-generated app artifacts — this monorepo is not self-managed by keel, so
+# CLAUDE.md / .claude/ / .keel/ emitted at the root are not tracked. (Remove
+# these ignores if you later choose to dogfood keel on the keel repo itself.)
+/CLAUDE.md
+/.claude/
+/.keel/
