@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "docs:gen": "node scripts/gen-cli-reference.mjs",
-    "docs:dev": "vitepress dev",
-    "docs:build": "node scripts/gen-cli-reference.mjs && vitepress build",
+    "docs:gen": "pnpm --filter @keel/cli... build && node scripts/gen-cli-reference.mjs",
+    "docs:dev": "pnpm run docs:gen && vitepress dev",
+    "docs:build": "pnpm run docs:gen && vitepress build",
     "docs:preview": "vitepress preview"
   },
   "devDependencies": {
