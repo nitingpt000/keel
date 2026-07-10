@@ -1,0 +1,92 @@
+{
+  "generatedBy": "keel@0.1.0",
+  "at": "2026-07-10T03:24:08.138Z",
+  "command": "ai claude",
+  "changes": [
+    {
+      "kind": "create",
+      "path": "CLAUDE.md",
+      "note": "root project memory"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/skills/new-component/SKILL.md",
+      "note": "skill"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/skills/write-tests/SKILL.md",
+      "note": "skill"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/skills/review-diff/SKILL.md",
+      "note": "skill"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/skills/cut-release/SKILL.md",
+      "note": "skill"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/skills/deploy/SKILL.md",
+      "note": "skill"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/skills/audit-standards/SKILL.md",
+      "note": "skill"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/skills/secure-coding-standards/SKILL.md",
+      "note": "skill"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/agents/code-reviewer.md",
+      "note": "subagent"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/agents/test-writer.md",
+      "note": "subagent"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/agents/security-reviewer.md",
+      "note": "subagent"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/agents/a11y-auditor.md",
+      "note": "subagent"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/agents/perf-budget.md",
+      "note": "subagent"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/commands/check.md",
+      "note": "slash command"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/commands/ship.md",
+      "note": "slash command"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/commands/audit.md",
+      "note": "slash command"
+    },
+    {
+      "kind": "create",
+      "path": ".claude/settings.json",
+      "note": "hooks"
+    }
+  ]
+}

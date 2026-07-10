@@ -1,0 +1,52 @@
+{
+  "name": "create-keel",
+  "version": "0.1.0",
+  "description": "Scaffold a new Keel app — `npm create keel@latest`.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "nitingpt000",
+  "homepage": "https://github.com/nitingpt000/keel#readme",
+  "bugs": {
+    "url": "https://github.com/nitingpt000/keel/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nitingpt000/keel.git",
+    "directory": "packages/create-keel"
+  },
+  "keywords": [
+    "keel",
+    "create-keel",
+    "scaffolding",
+    "frontend",
+    "cli",
+    "generator",
+    "starter",
+    "monorepo"
+  ],
+  "bin": {
+    "create-keel": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rimraf dist .turbo"
+  },
+  "dependencies": {
+    "@keel/cli": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
