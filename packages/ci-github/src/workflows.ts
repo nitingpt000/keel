@@ -7,6 +7,21 @@ import type { EmitContext } from "@keel/core";
 export function qualityGatesYml(ctx: EmitContext): string {
   const cov = ctx.config.standards.coverage;
   const affected = ctx.config.ci.affectedOnly;
+  const sbom = ctx.config.security.sbom === "cyclonedx";
+  // Supply-chain gate (§13): produce a CycloneDX SBOM from the pnpm lockfile and
+  // retain it as a build artifact. cdxgen is provider-neutral, so the same step
+  // ports to the GitLab/Azure adapters. Gated on security.sbom in fe.config.ts.
+  const sbomSteps = sbom
+    ? `
+      - name: Generate CycloneDX SBOM
+        run: pnpm dlx @cyclonedx/cdxgen@11 --type pnpm --spec-version 1.6 --output sbom.cdx.json
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom.cdx.json
+          if-no-files-found: error`
+    : "";
   return `name: quality-gates
 
 on:
@@ -39,7 +54,7 @@ jobs:
       - name: Secret scan
         uses: gitleaks/gitleaks-action@v2
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}${sbomSteps}
 `;
 }
 

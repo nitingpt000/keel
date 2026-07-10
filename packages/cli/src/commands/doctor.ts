@@ -79,6 +79,9 @@ export async function doctorCommand(_opts: { fix?: boolean }): Promise<void> {
         { label: ".env git-ignored", pass: /(^|\n)\.env(\s|\n|$)/.test(gitignore) || gitignore.includes(".env\n") || gitignore.includes(".env.*"), fix: "add `.env` to .gitignore" },
         { label: ".env.example present", pass: await exists(root, ".env.example"), fix: "run `keel create` or add .env.example" },
         { label: "gitleaks CI gate", pass: qualityYml.includes("gitleaks"), fix: "run `keel ci github` (adds the secret-scan gate)" },
+        ...(config.security.sbom === "cyclonedx"
+          ? [{ label: "CycloneDX SBOM gate", pass: qualityYml.includes("cdxgen"), fix: "run `keel ci github` (adds the SBOM supply-chain gate)" }]
+          : []),
         { label: "no hardcoded secrets", pass: secretFindings.length === 0, fix: secretFindings.length ? `remove secrets: ${secretFindings.map((f) => `${f.file}:${f.line}`).join(", ")}` : "" },
       ],
     },
@@ -92,12 +95,20 @@ export async function doctorCommand(_opts: { fix?: boolean }): Promise<void> {
     {
       name: "AI readiness",
       weight: 12,
-      checks: [
-        { label: "CLAUDE.md present", pass: await exists(root, "CLAUDE.md"), fix: "run `keel ai claude`" },
-        { label: "skills configured", pass: await exists(root, ".claude/skills"), fix: "run `keel ai claude`" },
-        { label: "subagents configured", pass: await exists(root, ".claude/agents"), fix: "run `keel ai claude`" },
-        { label: "secret-guard hook", pass: settings.includes("guard-secret-read"), fix: "run `keel ai claude`" },
-      ],
+      checks:
+        config.ai.assistant === "cursor"
+          ? [
+              { label: "Cursor rules present", pass: await exists(root, ".cursor/rules"), fix: "run `keel ai cursor`" },
+              { label: "project-standards rule", pass: await exists(root, ".cursor/rules/project-standards.mdc"), fix: "run `keel ai cursor`" },
+              { label: "secret-safety rule", pass: await exists(root, ".cursor/rules/secret-safety.mdc"), fix: "run `keel ai cursor`" },
+              { label: "policy rules generated", pass: await exists(root, ".cursor/rules/policy-no-secret-values-in-code.mdc"), fix: "run `keel ai cursor`" },
+            ]
+          : [
+              { label: "CLAUDE.md present", pass: await exists(root, "CLAUDE.md"), fix: "run `keel ai claude`" },
+              { label: "skills configured", pass: await exists(root, ".claude/skills"), fix: "run `keel ai claude`" },
+              { label: "subagents configured", pass: await exists(root, ".claude/agents"), fix: "run `keel ai claude`" },
+              { label: "secret-guard hook", pass: settings.includes("guard-secret-read"), fix: "run `keel ai claude`" },
+            ],
     },
     {
       name: "Governance",
