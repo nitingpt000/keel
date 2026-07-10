@@ -34,5 +34,33 @@
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
+  },
+  "license": "Apache-2.0",
+  "author": "nitingpt000",
+  "homepage": "https://github.com/nitingpt000/keel#readme",
+  "bugs": {
+    "url": "https://github.com/nitingpt000/keel/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nitingpt000/keel.git",
+    "directory": "packages/cli"
+  },
+  "keywords": [
+    "keel",
+    "frontend",
+    "cli",
+    "devtools",
+    "monorepo",
+    "ci",
+    "ai",
+    "governance",
+    "scaffolding",
+    "eslint",
+    "generator",
+    "commander"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }
