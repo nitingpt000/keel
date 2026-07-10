@@ -129,7 +129,7 @@ export async function createCommand(nameArg: string | undefined, opts: CreateOpt
         "pnpm install",
         "pnpm format     # format the generated files with Prettier",
         "pnpm dev        # http://localhost:5173",
-        "keel check      # run the gates locally (lint, types, tests, secrets)",
+        "pnpm check      # run the local gates (lint, types, tests)",
       ].join("\n"),
       "Next steps",
     );
