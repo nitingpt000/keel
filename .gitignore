@@ -11,6 +11,9 @@ coverage/
 .keel/cache/
 demo/
 
+# VitePress build artifacts
+docs/.vitepress/cache/
+docs/.vitepress/dist/
 # Example apps are generated and gate-tested fresh in CI, never committed.
 examples/*/
 
