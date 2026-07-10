@@ -30,15 +30,25 @@ export function renderRules(ctx: EmitContext): RuleFile[] {
   ];
 }
 
+/**
+ * Double-quote + escape a value so the frontmatter is always valid YAML. Policy
+ * descriptions can contain `: ` and globs start with `*` (a YAML alias sigil) —
+ * both break unquoted parsing, which would stop Cursor auto-attaching the rule.
+ */
+function yamlStr(s: string): string {
+  return `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+}
+
 /** Build a `.mdc` file: frontmatter block + a generated-by note + body. */
 function mdc(
   front: { description?: string; globs?: string[]; alwaysApply: boolean },
   body: string,
 ): string {
   const lines = ["---"];
-  if (front.description) lines.push(`description: ${front.description}`);
-  // Cursor expects `globs` as a comma-separated list, not a YAML array.
-  if (front.globs && front.globs.length > 0) lines.push(`globs: ${front.globs.join(", ")}`);
+  if (front.description) lines.push(`description: ${yamlStr(front.description)}`);
+  // Cursor expects `globs` as a comma-separated list, not a YAML array. Quote it
+  // so the leading `**/` doesn't read as a YAML alias.
+  if (front.globs && front.globs.length > 0) lines.push(`globs: ${yamlStr(front.globs.join(", "))}`);
   lines.push(`alwaysApply: ${front.alwaysApply}`);
   lines.push("---");
   lines.push("");

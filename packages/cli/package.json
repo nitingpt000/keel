@@ -7,6 +7,14 @@
     "keel": "./dist/index.js",
     "fe": "./dist/index.js"
   },
+  "main": "./dist/program.js",
+  "types": "./dist/program.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/program.d.ts",
+      "import": "./dist/program.js"
+    }
+  },
   "files": [
     "dist"
   ],

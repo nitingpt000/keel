@@ -1,9 +1,9 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: ["src/index.ts", "src/config-shim.ts"],
+  entry: ["src/index.ts", "src/program.ts", "src/config-shim.ts"],
   format: ["esm"],
-  dts: false,
+  dts: { entry: ["src/program.ts"] },
   clean: true,
   sourcemap: true,
   target: "node20",
