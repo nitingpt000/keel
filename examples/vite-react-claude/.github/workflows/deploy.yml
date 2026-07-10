@@ -1,0 +1,52 @@
+# generated-by: keel@0.1.0 — edits may be overwritten by `keel upgrade`
+name: deploy
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        required: true
+        type: string
+      pr:
+        required: false
+        type: string
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    permissions:
+      id-token: write   # required for OIDC federation
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Configure AWS credentials (OIDC — no long-lived secrets)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Deploy to S3 + invalidate CloudFront
+        run: |
+          echo "Deploying to ${{ inputs.environment }} (s3-cloudfront)"
+          PREFIX="${{ inputs.pr && format('previews/pr-{0}', inputs.pr) || 'live' }}"
+          aws s3 sync ./dist "s3://${{ vars.DEPLOY_BUCKET }}/$PREFIX" --delete
+          aws cloudfront create-invalidation --distribution-id "${{ vars.CLOUDFRONT_ID }}" --paths "/*"
+      - name: Comment preview URL on PR
+        if: ${{ inputs.pr }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: ${{ inputs.pr }},
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '🚀 Preview deployed for this PR.'
+            })

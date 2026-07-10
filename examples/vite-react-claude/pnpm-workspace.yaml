@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Pre-approve native build scripts (pnpm 11 allowBuilds) so installs are
+# non-interactive. esbuild backs Vite; unrs-resolver backs the TypeScript import
+# resolver used by the module-boundaries lint rule.
+allowBuilds:
+  esbuild: true
+  unrs-resolver: true

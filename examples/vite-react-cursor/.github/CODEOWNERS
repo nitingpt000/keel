@@ -1,0 +1,4 @@
+# Every change needs a review from the platform team by default.
+*       @your-org/platform
+/.github/   @your-org/platform
+/fe.config.ts   @your-org/platform
