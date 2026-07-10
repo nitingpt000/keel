@@ -113,9 +113,10 @@ Built with the spec's recommended defaults: **Turborepo**, **Vitest**,
 ## Status vs. roadmap
 
 Implemented (v0.1 + v0.2): `create · check · doctor · generate component ·
-add · upgrade · release · ai claude · ci github`, the OIDC S3+CloudFront pipeline,
-the full Claude Code setup, **policy-driven ESLint + Prettier generation**,
-**Changesets release wiring**, and **ledger-backed safe upgrades**.
+add · upgrade · release · ai claude · ai cursor · ci github`, the OIDC
+S3+CloudFront pipeline, the full Claude Code setup, the **Cursor adapter**
+(`.cursor/rules/*.mdc` derived from the same policy set), **policy-driven ESLint
++ Prettier generation**, **Changesets release wiring**, and **ledger-backed safe
+upgrades**.
 
-Not yet: multi-provider CI and SBOM gate wiring (v0.3), the Cursor adapter and
-preset publishing (v0.4).
+Not yet: multi-provider CI and SBOM gate wiring (v0.3), and preset publishing (v0.4).

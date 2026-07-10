@@ -12,6 +12,7 @@ import {
 import { governanceEmitter } from "@keel/blueprints";
 import { githubCiEmitter } from "@keel/ci-github";
 import { claudeEmitter } from "@keel/ai-claude";
+import { cursorEmitter } from "@keel/ai-cursor";
 import { applyCapabilities } from "@keel/capabilities";
 import { loadConfig, makeContext } from "../context.js";
 
@@ -83,6 +84,7 @@ export async function upgradeCommand(opts: {
   await governanceEmitter.emit(ctx);
   if (config.ci.provider === "github") await githubCiEmitter.emit(ctx);
   if (config.ai.assistant === "claude") await claudeEmitter.emit(ctx);
+  if (config.ai.assistant === "cursor") await cursorEmitter.emit(ctx);
   const caps = await presentCapabilities(root);
   if (caps.length > 0) await applyCapabilities(ctx, caps);
 

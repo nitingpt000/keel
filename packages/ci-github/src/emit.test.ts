@@ -48,4 +48,22 @@ describe("githubCiEmitter", () => {
     await githubCiEmitter.emit(c);
     expect(file(c, ".github/workflows/quality-gates.yml")).toContain("gitleaks");
   });
+
+  it("produces and uploads a CycloneDX SBOM by default", async () => {
+    const c = ctx();
+    await githubCiEmitter.emit(c);
+    const gates = file(c, ".github/workflows/quality-gates.yml");
+    expect(gates).toContain("Generate CycloneDX SBOM");
+    expect(gates).toContain("cdxgen");
+    expect(gates).toContain("sbom.cdx.json");
+    expect(gates).toContain("actions/upload-artifact");
+  });
+
+  it("omits the SBOM gate when security.sbom is none", async () => {
+    const c = ctx({ security: { sbom: "none" } });
+    await githubCiEmitter.emit(c);
+    const gates = file(c, ".github/workflows/quality-gates.yml");
+    expect(gates).not.toContain("cdxgen");
+    expect(gates).not.toContain("CycloneDX SBOM");
+  });
 });
