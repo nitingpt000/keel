@@ -11,13 +11,15 @@ const fileOf = (files: ReturnType<typeof renderScaffold>, path: string) =>
   files.find((f) => f.path === path)?.contents ?? "";
 
 describe("renderScaffold", () => {
-  it("approves esbuild and unrs-resolver as built dependencies", () => {
-    // unrs-resolver backs eslint-import-resolver-typescript (the boundaries rule);
-    // without it the generated app's lint can't resolve imports in CI.
+  it("approves esbuild and unrs-resolver via pnpm 11 allowBuilds", () => {
+    // The scaffold pins pnpm@11, which uses `allowBuilds` (not the pre-11
+    // `onlyBuiltDependencies`). unrs-resolver backs eslint-import-resolver-typescript
+    // (the boundaries rule); without an approved native build, lint can't resolve.
     const ws = fileOf(renderScaffold(ctx()), "pnpm-workspace.yaml");
-    expect(ws).toContain("onlyBuiltDependencies");
-    expect(ws).toContain("- esbuild");
-    expect(ws).toContain("- unrs-resolver");
+    expect(ws).toContain("allowBuilds:");
+    expect(ws).toContain("esbuild: true");
+    expect(ws).toContain("unrs-resolver: true");
+    expect(ws).not.toContain("onlyBuiltDependencies");
   });
 
   it("type-checks with --noEmit so `pnpm build` doesn't pollute src/ with .js", () => {

@@ -54,7 +54,7 @@ export function renderScaffold(ctx: EmitContext): ScaffoldFile[] {
 
   add(
     "pnpm-workspace.yaml",
-    `packages:\n  - "apps/*"\n  - "packages/*"\n\n# Approve native build scripts up front so CI installs are non-interactive.\n# esbuild backs Vite; unrs-resolver backs the TypeScript import resolver used by\n# the module-boundaries lint rule.\nonlyBuiltDependencies:\n  - esbuild\n  - unrs-resolver\n`,
+    `packages:\n  - "apps/*"\n  - "packages/*"\n\n# Pre-approve native build scripts (pnpm 11 allowBuilds) so installs are\n# non-interactive. esbuild backs Vite; unrs-resolver backs the TypeScript import\n# resolver used by the module-boundaries lint rule.\nallowBuilds:\n  esbuild: true\n  unrs-resolver: true\n`,
   );
 
   add(
