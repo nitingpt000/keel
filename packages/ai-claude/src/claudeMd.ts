@@ -1,4 +1,4 @@
-import { effectivePolicies, type EmitContext } from "@keel/core";
+import { effectivePolicies, type EmitContext } from "@lockstep/core";
 
 /**
  * Root CLAUDE.md (§7.2) — always-loaded project memory. Canonical commands,
@@ -17,8 +17,8 @@ export function renderClaudeMd(ctx: EmitContext): string {
 
   return `# ${appName} — project memory for Claude Code
 
-> generated-by: keel — kept in lockstep with CI gates via \`keel ai claude\`.
-> Edit \`fe.config.ts\` and re-run \`keel ai claude\` rather than editing this file by hand.
+> generated-by: lockstep — kept in lockstep with CI gates via \`lockstep ai claude\`.
+> Edit \`fe.config.ts\` and re-run \`lockstep ai claude\` rather than editing this file by hand.
 
 ## What this is
 A ${config.framework} frontend${
@@ -29,15 +29,15 @@ A ${config.framework} frontend${
 ## Canonical commands
 Always use these — never guess:
 
-- \`keel check\` — run every local gate (lint, types, unit tests, size, a11y, secrets). **Run this before proposing any diff.**
+- \`lockstep check\` — run every local gate (lint, types, unit tests, size, a11y, secrets). **Run this before proposing any diff.**
 - \`pnpm dev\` — start the dev server.
 - \`pnpm test\` — unit tests (Vitest + Testing Library).
-- \`keel g component <Name> [feature]\` — scaffold a component (source + test + story). **Prefer generators over hand-rolling.**
-- \`keel doctor\` — audit the repo against standards.
+- \`lockstep g component <Name> [feature]\` — scaffold a component (source + test + story). **Prefer generators over hand-rolling.**
+- \`lockstep doctor\` — audit the repo against standards.
 
 ## How to work here
-1. Prefer \`keel g\` generators; they emit code that already passes the gates.
-2. Run \`keel check\` and make it green **before** you report a task done.
+1. Prefer \`lockstep g\` generators; they emit code that already passes the gates.
+2. Run \`lockstep check\` and make it green **before** you report a task done.
 3. Respect module boundaries and the policy rules below — CI enforces them.
 
 ## Conventions & policy (enforced by ESLint + CI)

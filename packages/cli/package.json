@@ -1,11 +1,10 @@
 {
-  "name": "@keel/cli",
+  "name": "@lockstep/cli",
   "version": "0.1.0",
-  "description": "Keel CLI — scaffold, standardize, and govern the frontend lifecycle.",
+  "description": "Lockstep CLI — scaffold, standardize, and govern the frontend lifecycle.",
   "type": "module",
   "bin": {
-    "keel": "./dist/index.js",
-    "fe": "./dist/index.js"
+    "lockstep": "./dist/index.js"
   },
   "main": "./dist/program.js",
   "types": "./dist/program.d.ts",
@@ -27,12 +26,12 @@
   },
   "dependencies": {
     "@clack/prompts": "^0.9.0",
-    "@keel/ai-claude": "workspace:*",
-    "@keel/ai-cursor": "workspace:*",
-    "@keel/blueprints": "workspace:*",
-    "@keel/capabilities": "workspace:*",
-    "@keel/ci-github": "workspace:*",
-    "@keel/core": "workspace:*",
+    "@lockstep/ai-claude": "workspace:*",
+    "@lockstep/ai-cursor": "workspace:*",
+    "@lockstep/blueprints": "workspace:*",
+    "@lockstep/capabilities": "workspace:*",
+    "@lockstep/ci-github": "workspace:*",
+    "@lockstep/core": "workspace:*",
     "commander": "^12.1.0",
     "jiti": "^2.4.2",
     "picocolors": "^1.1.1"
@@ -45,17 +44,17 @@
   },
   "license": "Apache-2.0",
   "author": "nitingpt000",
-  "homepage": "https://github.com/nitingpt000/keel#readme",
+  "homepage": "https://github.com/nitingpt000/lockstep#readme",
   "bugs": {
-    "url": "https://github.com/nitingpt000/keel/issues"
+    "url": "https://github.com/nitingpt000/lockstep/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nitingpt000/keel.git",
+    "url": "git+https://github.com/nitingpt000/lockstep.git",
     "directory": "packages/cli"
   },
   "keywords": [
-    "keel",
+    "lockstep",
     "frontend",
     "cli",
     "devtools",

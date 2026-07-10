@@ -1,9 +1,9 @@
-import type { EmitContext } from "@keel/core";
+import type { EmitContext } from "@lockstep/core";
 
 /**
  * A capability is a declarative modifier (§4.2): it patches package.json,
- * writes config files, and adjusts scripts on an EXISTING repo. `keel add
- * <name>` runs one; `keel create` runs the default set. Modifiers are
+ * writes config files, and adjusts scripts on an EXISTING repo. `lockstep add
+ * <name>` runs one; `lockstep create` runs the default set. Modifiers are
  * idempotent — re-running merges rather than duplicating.
  */
 export interface Capability {

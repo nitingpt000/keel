@@ -8,7 +8,7 @@ import { readLedger } from "./ledger.js";
 let root: string;
 
 beforeEach(async () => {
-  root = await fs.mkdtemp(path.join(os.tmpdir(), "keel-manifest-"));
+  root = await fs.mkdtemp(path.join(os.tmpdir(), "lockstep-manifest-"));
 });
 afterEach(async () => {
   await fs.rm(root, { recursive: true, force: true });
@@ -18,7 +18,7 @@ describe("ChangeManifest", () => {
   it("classifies create/overwrite/skip against disk", async () => {
     await fs.writeFile(path.join(root, "keep.txt"), "same");
     await fs.writeFile(path.join(root, "change.txt"), "old");
-    const m = new ChangeManifest(root, "keel@test");
+    const m = new ChangeManifest(root, "lockstep@test");
     await m.write("new.txt", "hello");
     await m.write("keep.txt", "same");
     await m.write("change.txt", "new");
@@ -28,7 +28,7 @@ describe("ChangeManifest", () => {
 
   it("mergeJson deep-merges and marks the change merge-safe", async () => {
     await fs.writeFile(path.join(root, "package.json"), JSON.stringify({ scripts: { dev: "vite" }, devDependencies: { vite: "^6" } }));
-    const m = new ChangeManifest(root, "keel@test");
+    const m = new ChangeManifest(root, "lockstep@test");
     await m.mergeJson("package.json", { scripts: { lint: "eslint ." }, devDependencies: { eslint: "^9" } });
     const change = m.planned.find((c) => c.path === "package.json")!;
     expect(change.mergeSafe).toBe(true);
@@ -38,7 +38,7 @@ describe("ChangeManifest", () => {
   });
 
   it("apply + recordLedger writes files and a ledger keyed by path/hash", async () => {
-    const m = new ChangeManifest(root, "keel@test");
+    const m = new ChangeManifest(root, "lockstep@test");
     await m.write("a.txt", "A");
     await m.write("b.txt", "B");
     await m.apply();
@@ -50,7 +50,7 @@ describe("ChangeManifest", () => {
   });
 
   it("retain drops changes before apply", async () => {
-    const m = new ChangeManifest(root, "keel@test");
+    const m = new ChangeManifest(root, "lockstep@test");
     await m.write("keep.txt", "keep");
     await m.write("drop.txt", "drop");
     m.retain((c) => c.path !== "drop.txt");

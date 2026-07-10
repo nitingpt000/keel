@@ -11,10 +11,10 @@ allowed-tools: Read, Write, Edit, Bash
 ## Instructions
 Generate the component via the repo's generator so output stays consistent:
 
-!`keel g component $ARGUMENTS --dry-run`
+!`lockstep g component $ARGUMENTS --dry-run`
 
 Review the planned files, then run the same command without `--dry-run`. Ensure the component:
 - lives under the correct feature (respect module boundaries),
 - has a colocated `*.test.tsx` (Testing Library) and `*.stories.tsx`,
 - is exported from the feature's barrel,
-- passes `keel check` before you report done.
+- passes `lockstep check` before you report done.

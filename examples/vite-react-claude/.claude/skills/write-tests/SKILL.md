@@ -7,7 +7,7 @@ argument-hint: [path-or-glob]
 allowed-tools: Read, Write, Edit, Bash
 ---
 ## Current coverage gaps
-!`keel check --only=coverage --quiet`
+!`lockstep check --only=coverage --quiet`
 
 ## Instructions
 Write Testing Library tests for the changed files only. Cover the happy path,

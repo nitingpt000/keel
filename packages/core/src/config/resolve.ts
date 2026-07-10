@@ -64,7 +64,7 @@ export function resolveConfig(
   const parsed = KeelConfigInputSchema.safeParse(merged);
   if (!parsed.success) {
     throw new ConfigError(
-      "Invalid Keel configuration:\n" +
+      "Invalid Lockstep configuration:\n" +
         parsed.error.issues
           .map((i) => `  • ${i.path.join(".") || "(root)"}: ${i.message}`)
           .join("\n"),

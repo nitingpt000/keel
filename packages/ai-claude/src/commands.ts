@@ -1,4 +1,4 @@
-import type { EmitContext } from "@keel/core";
+import type { EmitContext } from "@lockstep/core";
 
 export interface CommandFile {
   /** Path relative to `.claude/commands/`, e.g. "check.md". */
@@ -14,7 +14,7 @@ allowed-tools: Bash, Read
 ---
 Run the full gate suite and report concisely:
 
-!\`keel check\`
+!\`lockstep check\`
 
 For each failure, give the file, the rule, and the minimal fix. Do not fix
 anything yet — wait for my go-ahead.
@@ -26,17 +26,17 @@ allowed-tools: Bash, Read
 ---
 Run the release preflight and stop before any push:
 
-!\`keel check\`
+!\`lockstep check\`
 
 Confirm commits follow Conventional Commits, summarize the changelog that would
 be produced, and wait for my confirmation. Never bypass CI.
 `;
 
   const audit = `---
-description: Run keel doctor and explain the scorecard.
+description: Run lockstep doctor and explain the scorecard.
 allowed-tools: Bash, Read
 ---
-!\`keel doctor\`
+!\`lockstep doctor\`
 
 Explain the scorecard by dimension and list the top three fixes by impact.
 `;

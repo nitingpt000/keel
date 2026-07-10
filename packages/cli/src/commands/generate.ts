@@ -1,11 +1,11 @@
 import path from "node:path";
 import pc from "picocolors";
-import { ChangeManifest, GENERATED_BY } from "@keel/core";
+import { ChangeManifest, GENERATED_BY } from "@lockstep/core";
 import { loadConfig } from "../context.js";
 import { applyManifest } from "../apply.js";
 
 /**
- * `keel generate|g <kind> <Name> [feature]` — emits source + test + story that
+ * `lockstep generate|g <kind> <Name> [feature]` — emits source + test + story that
  * already satisfy the gates. The `new-component` skill drives this so the AI's
  * output matches human output (§3.1, §7.3).
  */
@@ -21,7 +21,7 @@ export async function generateCommand(
     return;
   }
   if (!name || !/^[A-Z][A-Za-z0-9]+$/.test(name)) {
-    console.log(pc.red("Component name must be PascalCase, e.g. `keel g component UserCard`."));
+    console.log(pc.red("Component name must be PascalCase, e.g. `lockstep g component UserCard`."));
     process.exitCode = 1;
     return;
   }

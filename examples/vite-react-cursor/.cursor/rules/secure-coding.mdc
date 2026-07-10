@@ -1,9 +1,9 @@
 ---
-description: Security rules for reviewing and writing code — auth, network, env, user input, releases
+description: "Security rules for reviewing and writing code — auth, network, env, user input, releases"
 alwaysApply: false
 ---
 
-> generated-by: keel — kept in lockstep with CI gates. Edit `fe.config.ts` and re-run `keel ai cursor` rather than editing this file by hand.
+> generated-by: lockstep — kept in lockstep with CI gates. Edit `fe.config.ts` and re-run `lockstep ai cursor` rather than editing this file by hand.
 
 # Secure coding standards (mirrors the CI security gate)
 

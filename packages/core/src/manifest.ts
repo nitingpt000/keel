@@ -14,7 +14,7 @@ export interface PlannedChange {
   note?: string;
   /**
    * Produced by a deep JSON merge (mergeJson), so re-applying is non-destructive
-   * even if the user edited the file. `keel upgrade` applies these regardless of
+   * even if the user edited the file. `lockstep upgrade` applies these regardless of
    * drift, since a merge preserves user additions.
    */
   mergeSafe?: boolean;
@@ -30,7 +30,7 @@ export interface ManifestRecord {
 
 /**
  * Collects planned file changes so a command can be previewed (`--dry-run`),
- * applied atomically, and logged to `.keel/manifest.json` for `keel upgrade`
+ * applied atomically, and logged to `.lockstep/manifest.json` for `lockstep upgrade`
  * diffing and rollback (§4.2).
  */
 export class ChangeManifest {
@@ -99,7 +99,7 @@ export class ChangeManifest {
     return this.changes;
   }
 
-  /** Keep only the changes matching the predicate (used by `keel upgrade` to
+  /** Keep only the changes matching the predicate (used by `lockstep upgrade` to
    * drop changes to user-owned or hand-edited files). */
   retain(pred: (change: PlannedChange) => boolean): void {
     this.changes = this.changes.filter(pred);
@@ -126,9 +126,9 @@ export class ChangeManifest {
   }
 
   /**
-   * Update the cumulative ledger (`.keel/ledger.json`) after applying: record a
-   * hash for every file Keel wrote, drop deleted paths, and stamp the version.
-   * This is what lets `keel upgrade` distinguish managed files from user files.
+   * Update the cumulative ledger (`.lockstep/ledger.json`) after applying: record a
+   * hash for every file Lockstep wrote, drop deleted paths, and stamp the version.
+   * This is what lets `lockstep upgrade` distinguish managed files from user files.
    */
   async recordLedger(version: string, command: string, at: string): Promise<Ledger> {
     const ledger = await readLedger(this.root);
@@ -157,7 +157,7 @@ export class ChangeManifest {
       command,
       changes: this.changes.map(({ contents: _contents, ...rest }) => rest),
     };
-    const dir = path.join(this.root, ".keel");
+    const dir = path.join(this.root, ".lockstep");
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(
       path.join(dir, "manifest.json"),

@@ -8,12 +8,12 @@ import {
   GENERATED_BY,
   type KeelConfigInput,
   type EmitContext,
-} from "@keel/core";
-import { scaffoldEmitter } from "@keel/blueprints";
-import { githubCiEmitter } from "@keel/ci-github";
-import { claudeEmitter } from "@keel/ai-claude";
-import { cursorEmitter } from "@keel/ai-cursor";
-import { applyCapabilities, DEFAULT_CAPABILITIES } from "@keel/capabilities";
+} from "@lockstep/core";
+import { scaffoldEmitter } from "@lockstep/blueprints";
+import { githubCiEmitter } from "@lockstep/ci-github";
+import { claudeEmitter } from "@lockstep/ai-claude";
+import { cursorEmitter } from "@lockstep/ai-cursor";
+import { applyCapabilities, DEFAULT_CAPABILITIES } from "@lockstep/capabilities";
 import { applyManifest } from "../apply.js";
 
 export interface CreateOptions {
@@ -27,18 +27,18 @@ export interface CreateOptions {
 }
 
 export async function createCommand(nameArg: string | undefined, opts: CreateOptions): Promise<void> {
-  p.intro(pc.bgCyan(pc.black(" keel create ")));
+  p.intro(pc.bgCyan(pc.black(" lockstep create ")));
 
   const nonInteractive = opts.yes === true;
 
   const name =
     nameArg ??
     (nonInteractive
-      ? "keel-app"
+      ? "lockstep-app"
       : ((await p.text({
           message: "Project name?",
           placeholder: "acme-portal",
-          defaultValue: "keel-app",
+          defaultValue: "lockstep-app",
         })) as string));
 
   if (p.isCancel(name)) return void p.cancel("Cancelled.");
@@ -95,7 +95,7 @@ export async function createCommand(nameArg: string | undefined, opts: CreateOpt
     const entries = await fs.readdir(targetDir);
     if (entries.length > 0 && !opts.dryRun) {
       p.cancel(`Directory ${pc.yellow(name)} already exists and is not empty.`);
-      // Non-zero exit so CI/automation (`keel create x && next`) sees the refusal.
+      // Non-zero exit so CI/automation (`lockstep create x && next`) sees the refusal.
       process.exitCode = 1;
       return;
     }

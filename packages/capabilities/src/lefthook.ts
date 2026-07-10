@@ -7,7 +7,7 @@ export const lefthookCapability: Capability = {
   async apply(ctx) {
     await ctx.manifest.write(
       "lefthook.yml",
-      `# generated-by: keel
+      `# generated-by: lockstep
 pre-commit:
   parallel: true
   commands:
@@ -18,7 +18,7 @@ pre-commit:
       glob: "*.{ts,tsx}"
       run: pnpm eslint {staged_files}
     secrets:
-      run: keel check --only=secrets --quiet
+      run: lockstep check --only=secrets --quiet
 `,
       "pre-commit hooks",
     );

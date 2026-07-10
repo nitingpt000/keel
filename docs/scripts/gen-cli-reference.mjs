@@ -1,10 +1,10 @@
-// Generates docs/reference/cli.md from the live `keel` command tree.
-// Dogfoods @keel/cli's `buildProgram()` library export so the CLI reference can
+// Generates docs/reference/cli.md from the live `lockstep` command tree.
+// Dogfoods @lockstep/cli's `buildProgram()` library export so the CLI reference can
 // never drift from the actual commands/options. Run via `pnpm docs:gen`.
 //
-// Requires @keel/cli to be built first (`pnpm build` at the repo root).
+// Requires @lockstep/cli to be built first (`pnpm build` at the repo root).
 import { writeFileSync } from "node:fs";
-import { buildProgram } from "@keel/cli";
+import { buildProgram } from "@lockstep/cli";
 
 // Subcommands that exist only for internal hooks — not user-facing.
 const HIDDEN = new Set(["guard-secret-read", "fmt", "help"]);
@@ -22,13 +22,13 @@ lines.push("");
 lines.push("# CLI reference");
 lines.push("");
 lines.push(
-  "The `keel` binary. This page is generated from the live command tree, so it always matches the installed version.",
+  "The `lockstep` binary. This page is generated from the live command tree, so it always matches the installed version.",
 );
 lines.push("");
 lines.push("```bash");
-lines.push("keel <command> [options]");
-lines.push("keel --version   # print the version");
-lines.push("keel --help      # list commands");
+lines.push("lockstep <command> [options]");
+lines.push("lockstep --version   # print the version");
+lines.push("lockstep --help      # list commands");
 lines.push("```");
 lines.push("");
 
@@ -41,12 +41,12 @@ for (const cmd of program.commands) {
     .join(" ");
   const aliases = cmd.aliases?.() ?? [];
 
-  lines.push(`## keel ${name}`);
+  lines.push(`## lockstep ${name}`);
   lines.push("");
   if (cmd.description()) lines.push(cmd.description());
   lines.push("");
   lines.push("```bash");
-  lines.push(`keel ${name}${args ? " " + args : ""} [options]`);
+  lines.push(`lockstep ${name}${args ? " " + args : ""} [options]`);
   lines.push("```");
   lines.push("");
 

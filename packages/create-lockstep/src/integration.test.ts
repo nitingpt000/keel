@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { buildProgram, run } from "@keel/cli";
+import { buildProgram, run } from "@lockstep/cli";
 
-// create-keel forwards to `keel create` via @keel/cli's library export. These
+// create-lockstep forwards to `lockstep create` via @lockstep/cli's library export. These
 // tests pin the contract it depends on, so a change to the CLI can't silently
-// break `npm create keel`.
-describe("create-keel ↔ @keel/cli contract", () => {
+// break `npm create lockstep`.
+describe("create-lockstep ↔ @lockstep/cli contract", () => {
   it("exposes a callable run()", () => {
     expect(typeof run).toBe("function");
   });

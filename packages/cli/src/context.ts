@@ -9,7 +9,7 @@ import {
   type EmitContext,
   type ResolvedConfig,
   type KeelConfigInput,
-} from "@keel/core";
+} from "@lockstep/core";
 
 /** Find fe.config.{ts,js,mjs} walking up from `start`. */
 export async function findConfigFile(start: string): Promise<string | null> {
@@ -41,14 +41,14 @@ export async function loadConfig(cwd: string): Promise<{
     return { config: resolveConfig([{}]), configFile: null, root: cwd };
   }
 
-  // Fall back to the bundled shim when `@keel/core` isn't installed yet (e.g.
+  // Fall back to the bundled shim when `@lockstep/core` isn't installed yet (e.g.
   // a freshly scaffolded repo before `pnpm install`). Config files only need
   // the identity `defineConfig` helper at runtime.
   const shimPath = fileURLToPath(new URL("./config-shim.js", import.meta.url));
   const importConfig = async (alias: boolean): Promise<unknown> => {
     const jiti = createJiti(pathToFileURL(configFile).href, {
       interopDefault: true,
-      ...(alias ? { alias: { "@keel/core": shimPath } } : {}),
+      ...(alias ? { alias: { "@lockstep/core": shimPath } } : {}),
     });
     return jiti.import(configFile);
   };
@@ -57,7 +57,7 @@ export async function loadConfig(cwd: string): Promise<{
   try {
     loaded = (await importConfig(false)) as typeof loaded;
   } catch (err) {
-    if (err instanceof Error && /Cannot find module ['"]?@keel\/core/.test(err.message)) {
+    if (err instanceof Error && /Cannot find module ['"]?@lockstep\/core/.test(err.message)) {
       loaded = (await importConfig(true)) as typeof loaded;
     } else {
       throw err;

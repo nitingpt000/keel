@@ -1,10 +1,10 @@
 ---
-description: Never call `fetch` directly in a component — use the typed API client in `src/lib/api`.
-globs: **/*.tsx
+description: "Never call `fetch` directly in a component — use the typed API client in `src/lib/api`."
+globs: "**/*.tsx"
 alwaysApply: false
 ---
 
-> generated-by: keel — kept in lockstep with CI gates. Edit `fe.config.ts` and re-run `keel ai cursor` rather than editing this file by hand.
+> generated-by: lockstep — kept in lockstep with CI gates. Edit `fe.config.ts` and re-run `lockstep ai cursor` rather than editing this file by hand.
 
 # no-fetch-in-components (error)
 
@@ -12,4 +12,4 @@ Never call `fetch` directly in a component — use the typed API client in `src/
 
 **Why:** Centralizes error handling, auth, and retries; keeps components testable and free of network concerns.
 
-Enforced by ESLint + CI (ESLint: `no-restricted-globals`). Code that violates this rule will be rejected by `keel check`.
+Enforced by ESLint + CI (ESLint: `no-restricted-globals`). Code that violates this rule will be rejected by `lockstep check`.

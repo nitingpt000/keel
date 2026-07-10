@@ -1,16 +1,16 @@
 import pc from "picocolors";
-import { applyCapabilities, CAPABILITIES } from "@keel/capabilities";
+import { applyCapabilities, CAPABILITIES } from "@lockstep/capabilities";
 import { loadConfig, makeContext } from "../context.js";
 import { applyManifest } from "../apply.js";
 
-/** `keel add <capability...>` — apply declarative modifiers to an existing repo. */
+/** `lockstep add <capability...>` — apply declarative modifiers to an existing repo. */
 export async function addCommand(names: string[], opts: { dryRun?: boolean }): Promise<void> {
   if (!names || names.length === 0) {
     console.log(pc.bold("\nAvailable capabilities:\n"));
     for (const cap of Object.values(CAPABILITIES)) {
       console.log(`  ${pc.cyan(cap.name.padEnd(12))} ${pc.dim(cap.description)}`);
     }
-    console.log(`\n  Usage: ${pc.bold("keel add eslint prettier")}\n`);
+    console.log(`\n  Usage: ${pc.bold("lockstep add eslint prettier")}\n`);
     return;
   }
 

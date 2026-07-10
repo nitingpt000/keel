@@ -1,12 +1,12 @@
 # Configuration — `fe.config.ts`
 
-`fe.config.ts` is Keel's single source of truth. Everything — scaffolds, CI
+`fe.config.ts` is Lockstep's single source of truth. Everything — scaffolds, CI
 gates, deploy pipelines, and AI guardrails — is derived from the object it
-exports. Edit it and re-run the relevant command (`keel ai …`, `keel ci …`,
-`keel upgrade`) to propagate changes.
+exports. Edit it and re-run the relevant command (`lockstep ai …`, `lockstep ci …`,
+`lockstep upgrade`) to propagate changes.
 
 ```ts
-import { defineConfig } from "@keel/core";
+import { defineConfig } from "@lockstep/core";
 
 export default defineConfig({
   name: "acme-portal",
@@ -88,7 +88,7 @@ gaps. Below, **bold** marks the default.
 
 ## `PolicyRule`
 
-The atom of Keel's model. Author these in `standards.policies`; they merge with
+The atom of Lockstep's model. Author these in `standards.policies`; they merge with
 `DEFAULT_POLICIES` (deduped by `id`).
 
 | Field | Type | Description |

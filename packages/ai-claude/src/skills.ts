@@ -1,4 +1,4 @@
-import type { EmitContext } from "@keel/core";
+import type { EmitContext } from "@lockstep/core";
 
 export interface SkillFile {
   /** Path relative to `.claude/skills/`, e.g. "new-component/SKILL.md". */
@@ -26,13 +26,13 @@ allowed-tools: Read, Write, Edit, Bash
 ## Instructions
 Generate the component via the repo's generator so output stays consistent:
 
-!\`keel g component $ARGUMENTS --dry-run\`
+!\`lockstep g component $ARGUMENTS --dry-run\`
 
 Review the planned files, then run the same command without \`--dry-run\`. Ensure the component:
 - lives under the correct feature (respect module boundaries),
 - has a colocated \`*.test.tsx\` (Testing Library) and \`*.stories.tsx\`,
 - is exported from the feature's barrel,
-- passes \`keel check\` before you report done.
+- passes \`lockstep check\` before you report done.
 `;
 
   const writeTests = `---
@@ -44,7 +44,7 @@ argument-hint: [path-or-glob]
 allowed-tools: Read, Write, Edit, Bash
 ---
 ## Current coverage gaps
-!\`keel check --only=coverage --quiet\`
+!\`lockstep check --only=coverage --quiet\`
 
 ## Instructions
 Write Testing Library tests for the changed files only. Cover the happy path,
@@ -64,7 +64,7 @@ allowed-tools: Read, Grep, Glob, Bash
 
 ## Instructions
 Review by severity (critical → nit). Check correctness, the repo's policy rules,
-missing tests, and accessibility on changed components. Then run \`keel check\`
+missing tests, and accessibility on changed components. Then run \`lockstep check\`
 and report anything it flags. Do not modify files — report findings only.
 `;
 
@@ -80,7 +80,7 @@ allowed-tools: Bash, Read
 
 ## Instructions
 1. Confirm all commits follow Conventional Commits; flag any that don't.
-2. Run \`keel check\`. Do not proceed if gates fail.
+2. Run \`lockstep check\`. Do not proceed if gates fail.
 3. Summarize the changelog the release will produce and ask for confirmation
    before pushing to the release branch. Never bypass CI.
 `;
@@ -94,7 +94,7 @@ allowed-tools: Bash, Read
 ---
 ## Instructions
 Deployment runs through CI (${ctx.config.deploy.target}, auth: ${ctx.config.deploy.auth}),
-never from a local machine. Confirm the target environment, run \`keel check\`,
+never from a local machine. Confirm the target environment, run \`lockstep check\`,
 then trigger the deploy workflow. Environment promotion (dev → staging → prod)
 requires the manual approval gate — do not attempt to bypass it.
 `;
@@ -102,16 +102,16 @@ requires the manual approval gate — do not attempt to bypass it.
   const auditStandards = `---
 name: audit-standards
 description: >
-  Audit this repo against Keel standards and explain the scorecard. Use when the
+  Audit this repo against Lockstep standards and explain the scorecard. Use when the
   user asks how healthy the repo is, what's missing, or to run doctor.
 allowed-tools: Bash, Read
 ---
 ## Scorecard
-!\`keel doctor\`
+!\`lockstep doctor\`
 
 ## Instructions
 Explain the scorecard dimension by dimension. For each gap, give the concrete
-fix and whether \`keel doctor --fix\` can apply it automatically.
+fix and whether \`lockstep doctor --fix\` can apply it automatically.
 `;
 
   return [

@@ -31,7 +31,7 @@ jobs:
           node-version: 20
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Build the CLI first — docs:gen imports @keel/cli's buildProgram().
+      # Build the CLI first — docs:gen imports @lockstep/cli's buildProgram().
       - run: pnpm build
       - run: pnpm docs:build
       - uses: actions/configure-pages@v5

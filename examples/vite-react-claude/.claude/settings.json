@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "keel fmt --staged",
+            "command": "lockstep fmt --staged",
             "timeout": 30
           }
         ]
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "keel guard-secret-read",
+            "command": "lockstep guard-secret-read",
             "timeout": 5
           }
         ]
@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "keel check --quiet"
+            "command": "lockstep check --quiet"
           }
         ]
       }

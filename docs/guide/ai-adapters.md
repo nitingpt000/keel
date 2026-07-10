@@ -1,13 +1,13 @@
 # AI adapters
 
-Keel emits your AI assistant's configuration from the **same policy set** as the
+Lockstep emits your AI assistant's configuration from the **same policy set** as the
 CI gates, so the assistant is told exactly what the pipeline will enforce. Pick
-your assistant in `fe.config.ts` (`ai.assistant`) or with `keel create --ai`.
+your assistant in `fe.config.ts` (`ai.assistant`) or with `lockstep create --ai`.
 
 ## Claude Code
 
 ```bash
-keel ai claude
+lockstep ai claude
 ```
 
 Emits, all derived from `fe.config.ts`:
@@ -24,7 +24,7 @@ Emits, all derived from `fe.config.ts`:
 ## Cursor
 
 ```bash
-keel ai cursor
+lockstep ai cursor
 ```
 
 Emits **`.cursor/rules/*.mdc`** — Cursor Project Rules with frontmatter that
@@ -47,8 +47,8 @@ the [ledger](/guide/upgrades)). You can switch assistants by changing
 `ai.assistant` and re-running, or emit both:
 
 ```bash
-keel ai claude
-keel ai cursor
+lockstep ai claude
+lockstep ai cursor
 ```
 
-`keel doctor` is assistant-aware and scores whichever adapter your config selects.
+`lockstep doctor` is assistant-aware and scores whichever adapter your config selects.

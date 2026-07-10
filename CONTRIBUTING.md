@@ -1,6 +1,6 @@
-# Contributing to Keel
+# Contributing to Lockstep
 
-Thanks for your interest in improving Keel! Keel is an enterprise
+Thanks for your interest in improving Lockstep! Lockstep is an enterprise
 frontend-lifecycle CLI where **one policy definition (`fe.config.ts`) drives both
 the CI gates and the AI assistant's guardrails** so they can't diverge. Keep that
 single-source-of-truth principle in mind when proposing changes.
@@ -13,8 +13,8 @@ single-source-of-truth principle in mind when proposing changes.
 ## Getting started
 
 ```bash
-git clone https://github.com/nitingpt000/keel.git
-cd keel
+git clone https://github.com/nitingpt000/lockstep.git
+cd lockstep
 pnpm install
 pnpm build       # build all packages (Turborepo)
 pnpm test        # run the full unit-test suite
@@ -22,17 +22,17 @@ pnpm test        # run the full unit-test suite
 
 ## Repository layout
 
-Keel is a pnpm + Turborepo monorepo:
+Lockstep is a pnpm + Turborepo monorepo:
 
 | Package | Responsibility |
 | --- | --- |
-| `@keel/core` | Zod config schema, `resolveConfig`, policy set, `ChangeManifest`, ledger |
-| `@keel/blueprints` | App scaffold + governance emitters |
-| `@keel/capabilities` | `keel add` modifiers (eslint, prettier, changesets, lefthook) |
-| `@keel/ci-github` | GitHub Actions reusable-workflow emitter |
-| `@keel/ai-claude` | Claude Code emitter (CLAUDE.md, skills, subagents, hooks) |
-| `@keel/ai-cursor` | Cursor emitter (`.cursor/rules/*.mdc`) |
-| `@keel/cli` | The `keel` binary (commander + clack) |
+| `@lockstep/core` | Zod config schema, `resolveConfig`, policy set, `ChangeManifest`, ledger |
+| `@lockstep/blueprints` | App scaffold + governance emitters |
+| `@lockstep/capabilities` | `lockstep add` modifiers (eslint, prettier, changesets, lefthook) |
+| `@lockstep/ci-github` | GitHub Actions reusable-workflow emitter |
+| `@lockstep/ai-claude` | Claude Code emitter (CLAUDE.md, skills, subagents, hooks) |
+| `@lockstep/ai-cursor` | Cursor emitter (`.cursor/rules/*.mdc`) |
+| `@lockstep/cli` | The `lockstep` binary (commander + clack) |
 
 ## Development workflow
 
@@ -65,7 +65,7 @@ e.g. `feat(ai): add Cursor adapter`.
 
 ## Reporting bugs / requesting features
 
-Use the [issue templates](https://github.com/nitingpt000/keel/issues/new/choose).
+Use the [issue templates](https://github.com/nitingpt000/lockstep/issues/new/choose).
 For security issues, **do not** open a public issue — see [SECURITY.md](SECURITY.md).
 
 ## License

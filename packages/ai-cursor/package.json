@@ -1,7 +1,7 @@
 {
-  "name": "@keel/ai-cursor",
+  "name": "@lockstep/ai-cursor",
   "version": "0.1.0",
-  "description": "Keel Cursor emitter: .cursor/rules/*.mdc — derived from the resolved policy set so they stay in lockstep with the CI gates.",
+  "description": "Lockstep Cursor emitter: .cursor/rules/*.mdc — derived from the resolved policy set so they stay in lockstep with the CI gates.",
   "type": "module",
   "exports": {
     ".": {
@@ -22,7 +22,7 @@
     "clean": "rimraf dist .turbo"
   },
   "dependencies": {
-    "@keel/core": "workspace:*"
+    "@lockstep/core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
@@ -32,17 +32,17 @@
   },
   "license": "Apache-2.0",
   "author": "nitingpt000",
-  "homepage": "https://github.com/nitingpt000/keel#readme",
+  "homepage": "https://github.com/nitingpt000/lockstep#readme",
   "bugs": {
-    "url": "https://github.com/nitingpt000/keel/issues"
+    "url": "https://github.com/nitingpt000/lockstep/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nitingpt000/keel.git",
+    "url": "git+https://github.com/nitingpt000/lockstep.git",
     "directory": "packages/ai-cursor"
   },
   "keywords": [
-    "keel",
+    "lockstep",
     "frontend",
     "cli",
     "devtools",

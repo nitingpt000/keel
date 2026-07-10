@@ -1,7 +1,7 @@
-import { defineConfig } from "@keel/core";
+import { defineConfig } from "@lockstep/core";
 
-// The single source of truth. Change a rule here and re-run `keel ai claude`
-// + `keel ci github` so gates and AI guardrails stay in lockstep.
+// The single source of truth. Change a rule here and re-run `lockstep ai claude`
+// + `lockstep ci github` so gates and AI guardrails stay in lockstep.
 export default defineConfig({
   name: "vite-react-cursor",
   framework: "vite-react",

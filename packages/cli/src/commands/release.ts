@@ -23,7 +23,7 @@ async function pendingChangesets(root: string): Promise<string[]> {
 }
 
 /**
- * `keel release` — the release preflight (§5.4). Never publishes locally;
+ * `lockstep release` — the release preflight (§5.4). Never publishes locally;
  * publishing runs in CI with OIDC/tokens. `--new` opens the Changesets prompt
  * to record a version bump.
  */
@@ -49,14 +49,14 @@ export async function releaseCommand(opts: { new?: boolean }): Promise<void> {
   // 2. Pending changesets.
   const pending = await pendingChangesets(root);
   if (pending.length === 0) {
-    console.log(`  ${pc.yellow("!")} no pending changesets — run ${pc.bold("keel release --new")} to add one`);
+    console.log(`  ${pc.yellow("!")} no pending changesets — run ${pc.bold("lockstep release --new")} to add one`);
   } else {
     console.log(`  ${pc.green("✓")} ${pending.length} pending changeset(s): ${pc.dim(pending.join(", "))}`);
   }
 
   console.log(
     "\n  " +
-      pc.dim("Next: run `keel check`, open a PR, and let CI version + publish on merge.\n  Never publish from a local machine — CI holds the credentials.\n"),
+      pc.dim("Next: run `lockstep check`, open a PR, and let CI version + publish on merge.\n  Never publish from a local machine — CI holds the credentials.\n"),
   );
 
   if (findings.length > 0) process.exitCode = 1;

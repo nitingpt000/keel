@@ -1,16 +1,16 @@
 {
-  "name": "@keel/docs",
+  "name": "@lockstep/docs",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "docs:gen": "pnpm --filter @keel/cli... build && node scripts/gen-cli-reference.mjs",
+    "docs:gen": "pnpm --filter @lockstep/cli... build && node scripts/gen-cli-reference.mjs",
     "docs:dev": "pnpm run docs:gen && vitepress dev",
     "docs:build": "pnpm run docs:gen && vitepress build",
     "docs:preview": "vitepress preview"
   },
   "devDependencies": {
-    "@keel/cli": "workspace:*",
+    "@lockstep/cli": "workspace:*",
     "vitepress": "^1.5.0"
   }
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { resolveConfig, ChangeManifest, GENERATED_BY, type EmitContext } from "@keel/core";
+import { resolveConfig, ChangeManifest, GENERATED_BY, type EmitContext } from "@lockstep/core";
 import { applyCapabilities, CAPABILITIES } from "./index.js";
 
 function ctx(overrides = {}): EmitContext {

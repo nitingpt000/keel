@@ -10,7 +10,7 @@ To add one:
 pnpm changeset
 ```
 
-Pick the affected `@keel/*` packages and a bump (patch / minor / major), then
+Pick the affected `@lockstep/*` packages and a bump (patch / minor / major), then
 write a short summary. The changeset file is committed alongside your PR. On
 merge to `main`, the release workflow opens a "Version Packages" PR that applies
 the bumps and updates changelogs; merging that PR publishes to npm.

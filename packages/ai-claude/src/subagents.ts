@@ -1,4 +1,4 @@
-import type { EmitContext } from "@keel/core";
+import type { EmitContext } from "@lockstep/core";
 
 export interface AgentFile {
   /** Path relative to `.claude/agents/`, e.g. "code-reviewer.md". */

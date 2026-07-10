@@ -8,7 +8,7 @@ coverage/
 .env
 .env.*
 !.env.example
-.keel/cache/
+.lockstep/cache/
 demo/
 
 # VitePress build artifacts
@@ -16,13 +16,14 @@ docs/.vitepress/cache/
 docs/.vitepress/dist/
 # Committed example apps are browsable source. Ignore their build artifacts
 # (node_modules/dist/.turbo/coverage are covered globally above) and the volatile
-# per-example keel ledger/manifest (they carry timestamps).
-examples/*/.keel/
+# per-example lockstep ledger/manifest (they carry timestamps).
+examples/*/.lockstep/
 
-# keel-generated app artifacts — this monorepo is not self-managed by keel, so
+# lockstep-generated app artifacts — this monorepo is not self-managed by lockstep, so
 
-# CLAUDE.md / .claude/ / .keel/ emitted at the root are not tracked. (Remove
-# these ignores if you later choose to dogfood keel on the keel repo itself.)
+# CLAUDE.md / .claude/ / .lockstep/ emitted at the root are not tracked. (Remove
+# these ignores if you later choose to dogfood lockstep on the lockstep repo itself.)
 /CLAUDE.md
 /.claude/
+/.lockstep/
 /.keel/

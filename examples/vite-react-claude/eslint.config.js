@@ -1,5 +1,5 @@
-// generated-by: keel — derived from the policy set in fe.config.ts.
-// Edit policies in fe.config.ts and re-run `keel add eslint`, don't hand-edit.
+// generated-by: lockstep — derived from the policy set in fe.config.ts.
+// Edit policies in fe.config.ts and re-run `lockstep add eslint`, don't hand-edit.
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import globals from "globals";

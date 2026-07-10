@@ -1,9 +1,9 @@
 import pc from "picocolors";
-import { githubCiEmitter } from "@keel/ci-github";
+import { githubCiEmitter } from "@lockstep/ci-github";
 import { loadConfig, makeContext } from "../context.js";
 import { applyManifest } from "../apply.js";
 
-/** `keel ci <provider>` — (re)generate CI workflows. */
+/** `lockstep ci <provider>` — (re)generate CI workflows. */
 export async function ciCommand(provider: string, opts: { dryRun?: boolean }): Promise<void> {
   const { config, root } = await loadConfig(process.cwd());
 

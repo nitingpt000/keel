@@ -31,7 +31,7 @@ async function read(root: string, rel: string): Promise<string | null> {
   }
 }
 
-/** `keel doctor` — audit an existing repo against standards (§12). */
+/** `lockstep doctor` — audit an existing repo against standards (§12). */
 export async function doctorCommand(_opts: { fix?: boolean }): Promise<void> {
   const { config, root, configFile } = await loadConfig(process.cwd());
 
@@ -46,12 +46,12 @@ export async function doctorCommand(_opts: { fix?: boolean }): Promise<void> {
       name: "Standards",
       weight: 15,
       checks: [
-        { label: "fe.config.ts present", pass: Boolean(configFile), fix: "run `keel create` or add fe.config.ts" },
+        { label: "fe.config.ts present", pass: Boolean(configFile), fix: "run `lockstep create` or add fe.config.ts" },
         { label: "TypeScript strict", pass: config.standards.typescript === "strict", fix: "set standards.typescript = 'strict'" },
         { label: ".editorconfig present", pass: await exists(root, ".editorconfig"), fix: "add an .editorconfig" },
-        { label: "ESLint configured", pass: (await exists(root, "eslint.config.js")) || (await exists(root, "eslint.config.mjs")), fix: "run `keel add eslint`" },
-        { label: "Prettier configured", pass: (await exists(root, ".prettierrc.json")) || (await exists(root, ".prettierrc")), fix: "run `keel add prettier`" },
-        { label: "Keel change ledger present", pass: await exists(root, ".keel/ledger.json"), fix: "run `keel upgrade --force` to adopt ledger tracking for safe re-emits" },
+        { label: "ESLint configured", pass: (await exists(root, "eslint.config.js")) || (await exists(root, "eslint.config.mjs")), fix: "run `lockstep add eslint`" },
+        { label: "Prettier configured", pass: (await exists(root, ".prettierrc.json")) || (await exists(root, ".prettierrc")), fix: "run `lockstep add prettier`" },
+        { label: "Lockstep change ledger present", pass: await exists(root, ".lockstep/ledger.json"), fix: "run `lockstep upgrade --force` to adopt ledger tracking for safe re-emits" },
       ],
     },
     {
@@ -66,10 +66,10 @@ export async function doctorCommand(_opts: { fix?: boolean }): Promise<void> {
       name: "CI/CD",
       weight: 20,
       checks: [
-        { label: "quality-gates workflow", pass: qualityYml.length > 0, fix: "run `keel ci github`" },
-        { label: "deploy uses OIDC (not static keys)", pass: deployYml.includes("role-to-assume") && !deployYml.includes("aws-access-key-id"), fix: "set deploy.auth = 'oidc' and re-run `keel ci github`" },
+        { label: "quality-gates workflow", pass: qualityYml.length > 0, fix: "run `lockstep ci github`" },
+        { label: "deploy uses OIDC (not static keys)", pass: deployYml.includes("role-to-assume") && !deployYml.includes("aws-access-key-id"), fix: "set deploy.auth = 'oidc' and re-run `lockstep ci github`" },
         { label: "affected-only builds", pass: qualityYml.includes("--filter"), fix: "set ci.affectedOnly = true" },
-        { label: "changesets release wiring", pass: await exists(root, ".changeset/config.json"), fix: "run `keel add changesets`" },
+        { label: "changesets release wiring", pass: await exists(root, ".changeset/config.json"), fix: "run `lockstep add changesets`" },
       ],
     },
     {
@@ -77,10 +77,10 @@ export async function doctorCommand(_opts: { fix?: boolean }): Promise<void> {
       weight: 20,
       checks: [
         { label: ".env git-ignored", pass: /(^|\n)\.env(\s|\n|$)/.test(gitignore) || gitignore.includes(".env\n") || gitignore.includes(".env.*"), fix: "add `.env` to .gitignore" },
-        { label: ".env.example present", pass: await exists(root, ".env.example"), fix: "run `keel create` or add .env.example" },
-        { label: "gitleaks CI gate", pass: qualityYml.includes("gitleaks"), fix: "run `keel ci github` (adds the secret-scan gate)" },
+        { label: ".env.example present", pass: await exists(root, ".env.example"), fix: "run `lockstep create` or add .env.example" },
+        { label: "gitleaks CI gate", pass: qualityYml.includes("gitleaks"), fix: "run `lockstep ci github` (adds the secret-scan gate)" },
         ...(config.security.sbom === "cyclonedx"
-          ? [{ label: "CycloneDX SBOM gate", pass: qualityYml.includes("cdxgen"), fix: "run `keel ci github` (adds the SBOM supply-chain gate)" }]
+          ? [{ label: "CycloneDX SBOM gate", pass: qualityYml.includes("cdxgen"), fix: "run `lockstep ci github` (adds the SBOM supply-chain gate)" }]
           : []),
         { label: "no hardcoded secrets", pass: secretFindings.length === 0, fix: secretFindings.length ? `remove secrets: ${secretFindings.map((f) => `${f.file}:${f.line}`).join(", ")}` : "" },
       ],
@@ -98,16 +98,16 @@ export async function doctorCommand(_opts: { fix?: boolean }): Promise<void> {
       checks:
         config.ai.assistant === "cursor"
           ? [
-              { label: "Cursor rules present", pass: await exists(root, ".cursor/rules"), fix: "run `keel ai cursor`" },
-              { label: "project-standards rule", pass: await exists(root, ".cursor/rules/project-standards.mdc"), fix: "run `keel ai cursor`" },
-              { label: "secret-safety rule", pass: await exists(root, ".cursor/rules/secret-safety.mdc"), fix: "run `keel ai cursor`" },
-              { label: "policy rules generated", pass: await exists(root, ".cursor/rules/policy-no-secret-values-in-code.mdc"), fix: "run `keel ai cursor`" },
+              { label: "Cursor rules present", pass: await exists(root, ".cursor/rules"), fix: "run `lockstep ai cursor`" },
+              { label: "project-standards rule", pass: await exists(root, ".cursor/rules/project-standards.mdc"), fix: "run `lockstep ai cursor`" },
+              { label: "secret-safety rule", pass: await exists(root, ".cursor/rules/secret-safety.mdc"), fix: "run `lockstep ai cursor`" },
+              { label: "policy rules generated", pass: await exists(root, ".cursor/rules/policy-no-secret-values-in-code.mdc"), fix: "run `lockstep ai cursor`" },
             ]
           : [
-              { label: "CLAUDE.md present", pass: await exists(root, "CLAUDE.md"), fix: "run `keel ai claude`" },
-              { label: "skills configured", pass: await exists(root, ".claude/skills"), fix: "run `keel ai claude`" },
-              { label: "subagents configured", pass: await exists(root, ".claude/agents"), fix: "run `keel ai claude`" },
-              { label: "secret-guard hook", pass: settings.includes("guard-secret-read"), fix: "run `keel ai claude`" },
+              { label: "CLAUDE.md present", pass: await exists(root, "CLAUDE.md"), fix: "run `lockstep ai claude`" },
+              { label: "skills configured", pass: await exists(root, ".claude/skills"), fix: "run `lockstep ai claude`" },
+              { label: "subagents configured", pass: await exists(root, ".claude/agents"), fix: "run `lockstep ai claude`" },
+              { label: "secret-guard hook", pass: settings.includes("guard-secret-read"), fix: "run `lockstep ai claude`" },
             ],
     },
     {
@@ -123,7 +123,7 @@ export async function doctorCommand(_opts: { fix?: boolean }): Promise<void> {
 
   let earned = 0;
   let total = 0;
-  console.log(pc.bold(`\n  keel doctor — ${pc.cyan(root)}\n`));
+  console.log(pc.bold(`\n  lockstep doctor — ${pc.cyan(root)}\n`));
   for (const d of dimensions) {
     const passed = d.checks.filter((c) => c.pass).length;
     const dimScore = d.checks.length ? (passed / d.checks.length) * d.weight : d.weight;
@@ -143,7 +143,7 @@ export async function doctorCommand(_opts: { fix?: boolean }): Promise<void> {
   const score = Math.round((earned / total) * 100);
   const scoreColor = score >= 85 ? pc.green : score >= 60 ? pc.yellow : pc.red;
   console.log(pc.bold(`\n  Score: ${scoreColor(`${score}/100`)}\n`));
-  console.log(pc.dim("  Run `keel doctor --fix` to auto-apply available fixes (coming in v0.2).\n"));
+  console.log(pc.dim("  Run `lockstep doctor --fix` to auto-apply available fixes (coming in v0.2).\n"));
   if (score < 60) process.exitCode = 1;
 }
 

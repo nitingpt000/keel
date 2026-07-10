@@ -1,6 +1,6 @@
 import pc from "picocolors";
-import { claudeEmitter } from "@keel/ai-claude";
-import { cursorEmitter } from "@keel/ai-cursor";
+import { claudeEmitter } from "@lockstep/ai-claude";
+import { cursorEmitter } from "@lockstep/ai-cursor";
 import { loadConfig, makeContext } from "../context.js";
 import { applyManifest } from "../apply.js";
 
@@ -11,7 +11,7 @@ const EMITTERS = {
 
 type Tool = keyof typeof EMITTERS;
 
-/** `keel ai <tool>` — (re)generate AI-assistant config from the resolved policy set. */
+/** `lockstep ai <tool>` — (re)generate AI-assistant config from the resolved policy set. */
 export async function aiCommand(tool: string, opts: { dryRun?: boolean }): Promise<void> {
   const { config, root } = await loadConfig(process.cwd());
 
@@ -22,7 +22,7 @@ export async function aiCommand(tool: string, opts: { dryRun?: boolean }): Promi
   }
 
   const { emitter, label, into } = EMITTERS[tool as Tool];
-  // Force the requested assistant regardless of config.ai for an explicit `keel ai <tool>`.
+  // Force the requested assistant regardless of config.ai for an explicit `lockstep ai <tool>`.
   const ctx = makeContext(root, { ...config, ai: { ...config.ai, assistant: tool as Tool } });
   console.log(pc.bold(`\nEmitting ${label} config (${pc.cyan(into)}) into ${pc.cyan(root)}\n`));
   await emitter.emit(ctx);

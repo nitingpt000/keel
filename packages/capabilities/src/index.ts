@@ -1,4 +1,4 @@
-import type { EmitContext } from "@keel/core";
+import type { EmitContext } from "@lockstep/core";
 import type { Capability } from "./types.js";
 import { eslintCapability } from "./eslint.js";
 import { prettierCapability } from "./prettier.js";
@@ -9,7 +9,7 @@ export type { Capability } from "./types.js";
 export { VERSIONS } from "./types.js";
 export { eslintCapability, prettierCapability, changesetsCapability, lefthookCapability };
 
-/** The capability registry — what `keel add <name>` can install. */
+/** The capability registry — what `lockstep add <name>` can install. */
 export const CAPABILITIES: Record<string, Capability> = {
   eslint: eslintCapability,
   prettier: prettierCapability,
@@ -17,7 +17,7 @@ export const CAPABILITIES: Record<string, Capability> = {
   lefthook: lefthookCapability,
 };
 
-/** Capabilities every `keel create` includes by default. */
+/** Capabilities every `lockstep create` includes by default. */
 export const DEFAULT_CAPABILITIES = ["eslint", "prettier", "changesets"] as const;
 
 export function getCapability(name: string): Capability | undefined {

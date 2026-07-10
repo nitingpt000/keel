@@ -10,6 +10,6 @@ allowed-tools: Bash, Read
 
 ## Instructions
 1. Confirm all commits follow Conventional Commits; flag any that don't.
-2. Run `keel check`. Do not proceed if gates fail.
+2. Run `lockstep check`. Do not proceed if gates fail.
 3. Summarize the changelog the release will produce and ask for confirmation
    before pushing to the release branch. Never bypass CI.

@@ -1,22 +1,22 @@
 {
-  "name": "create-keel",
+  "name": "create-lockstep",
   "version": "0.1.0",
-  "description": "Scaffold a new Keel app — `npm create keel@latest`.",
+  "description": "Scaffold a new Lockstep app — `npm create lockstep@latest`.",
   "type": "module",
   "license": "Apache-2.0",
   "author": "nitingpt000",
-  "homepage": "https://github.com/nitingpt000/keel#readme",
+  "homepage": "https://github.com/nitingpt000/lockstep#readme",
   "bugs": {
-    "url": "https://github.com/nitingpt000/keel/issues"
+    "url": "https://github.com/nitingpt000/lockstep/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nitingpt000/keel.git",
-    "directory": "packages/create-keel"
+    "url": "git+https://github.com/nitingpt000/lockstep.git",
+    "directory": "packages/create-lockstep"
   },
   "keywords": [
-    "keel",
-    "create-keel",
+    "lockstep",
+    "create-lockstep",
     "scaffolding",
     "frontend",
     "cli",
@@ -25,7 +25,7 @@
     "monorepo"
   ],
   "bin": {
-    "create-keel": "./dist/index.js"
+    "create-lockstep": "./dist/index.js"
   },
   "files": [
     "dist"
@@ -41,7 +41,7 @@
     "clean": "rimraf dist .turbo"
   },
   "dependencies": {
-    "@keel/cli": "workspace:*"
+    "@lockstep/cli": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

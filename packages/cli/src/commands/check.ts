@@ -29,7 +29,7 @@ async function hasScript(root: string, script: string): Promise<boolean> {
 }
 
 /**
- * `keel check` — runs every local gate. The same gates run in CI, so a green
+ * `lockstep check` — runs every local gate. The same gates run in CI, so a green
  * check means a green pipeline (§5.2). `--quiet` is used by the SubagentStop
  * hook; `--only` narrows to a single gate.
  */

@@ -1,6 +1,6 @@
-# What is Keel?
+# What is Lockstep?
 
-Keel is an **enterprise frontend-lifecycle CLI**. It scaffolds, standardizes, and
+Lockstep is an **enterprise frontend-lifecycle CLI**. It scaffolds, standardizes, and
 governs the whole life of a frontend codebase — from `create` to `check` to
 `deploy` — from a single policy definition.
 
@@ -14,7 +14,7 @@ mention. Onboarding means learning five sources of truth that disagree.
 
 ## The idea
 
-Keel makes **one** definition the source of truth: [`fe.config.ts`](/reference/config).
+Lockstep makes **one** definition the source of truth: [`fe.config.ts`](/reference/config).
 
 ```
                     fe.config.ts  (the one definition)

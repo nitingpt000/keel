@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: "Keel"
+  name: "Lockstep"
   text: "One policy. CI gates and AI guardrails in lockstep."
   tagline: >
     An enterprise frontend-lifecycle CLI. A single fe.config.ts drives your
@@ -13,11 +13,11 @@ hero:
       text: Get Started
       link: /guide/getting-started
     - theme: alt
-      text: What is Keel?
-      link: /guide/what-is-keel
+      text: What is Lockstep?
+      link: /guide/what-is-lockstep
     - theme: alt
       text: View on GitHub
-      link: https://github.com/nitingpt000/keel
+      link: https://github.com/nitingpt000/lockstep
 
 features:
   - icon: 🎯
@@ -33,7 +33,7 @@ features:
   - icon: 🚦
     title: Real gates, run locally
     details: >
-      keel check runs the exact gates CI runs — lint, types, tests, secret scan.
+      lockstep check runs the exact gates CI runs — lint, types, tests, secret scan.
       Green locally means green in the pipeline.
   - icon: 🔒
     title: Secure by default
@@ -43,22 +43,22 @@ features:
   - icon: 🧩
     title: Batteries, not lock-in
     details: >
-      keel add wires ESLint, Prettier, Changesets, and Lefthook from your policy
+      lockstep add wires ESLint, Prettier, Changesets, and Lefthook from your policy
       set. Framework, CI provider, and deploy target stay pluggable.
   - icon: ♻️
     title: Safe upgrades
     details: >
-      A change ledger tracks every file Keel owns, so keel upgrade refreshes
+      A change ledger tracks every file Lockstep owns, so lockstep upgrade refreshes
       managed artifacts while protecting anything you hand-edited.
 ---
 
 ## Scaffold a governed app in one command
 
 ```bash
-npm create keel@latest my-app
+npm create lockstep@latest my-app
 cd my-app && pnpm install
-keel check   # lint · types · tests · secret scan — the same gates as CI
+lockstep check   # lint · types · tests · secret scan — the same gates as CI
 ```
 
-Every generated artifact carries a `generated-by: keel@x.y.z` header and derives
+Every generated artifact carries a `generated-by: lockstep@x.y.z` header and derives
 from the **same** resolved `fe.config.ts` — the single source of truth.

@@ -3,17 +3,17 @@ import path from "node:path";
 import * as p from "@clack/prompts";
 import pc from "picocolors";
 import {
-  KEEL_VERSION,
+  LOCKSTEP_VERSION,
   readLedger,
   classifyOwnership,
   type Ownership,
   type EmitContext,
-} from "@keel/core";
-import { governanceEmitter } from "@keel/blueprints";
-import { githubCiEmitter } from "@keel/ci-github";
-import { claudeEmitter } from "@keel/ai-claude";
-import { cursorEmitter } from "@keel/ai-cursor";
-import { applyCapabilities } from "@keel/capabilities";
+} from "@lockstep/core";
+import { governanceEmitter } from "@lockstep/blueprints";
+import { githubCiEmitter } from "@lockstep/ci-github";
+import { claudeEmitter } from "@lockstep/ai-claude";
+import { cursorEmitter } from "@lockstep/ai-cursor";
+import { applyCapabilities } from "@lockstep/capabilities";
 import { loadConfig, makeContext } from "../context.js";
 
 /** Detect which capabilities a repo already has, so upgrade re-emits their config. */
@@ -52,7 +52,7 @@ interface Classified {
 }
 
 /**
- * `keel upgrade` — re-emit Keel-managed artifacts with the current version and
+ * `lockstep upgrade` — re-emit Lockstep-managed artifacts with the current version and
  * config, using the change ledger to protect user code and hand-edited files
  * (§4.2, §10). Managed files that are unmodified since generation get refreshed;
  * drifted or user-owned files are reported and skipped unless `--force`.
@@ -62,18 +62,18 @@ export async function upgradeCommand(opts: {
   yes?: boolean;
   force?: boolean;
 }): Promise<void> {
-  p.intro(pc.bgCyan(pc.black(" keel upgrade ")));
+  p.intro(pc.bgCyan(pc.black(" lockstep upgrade ")));
 
   const { config, root, configFile } = await loadConfig(process.cwd());
   if (!configFile) {
-    p.cancel("No fe.config.ts found — run this inside a Keel repo.");
+    p.cancel("No fe.config.ts found — run this inside a Lockstep repo.");
     return;
   }
 
   const ledger = await readLedger(root);
   const fromVersion = ledger.version;
   p.log.info(
-    `${pc.dim("baseline")} keel@${fromVersion}  →  ${pc.dim("current")} keel@${KEEL_VERSION}` +
+    `${pc.dim("baseline")} lockstep@${fromVersion}  →  ${pc.dim("current")} lockstep@${LOCKSTEP_VERSION}` +
       (Object.keys(ledger.entries).length === 0
         ? pc.yellow("\n  no ledger found — this repo predates ledger tracking; only new files will be added safely")
         : ""),
@@ -133,7 +133,7 @@ export async function upgradeCommand(opts: {
   for (const path of buckets.update) line("update", pc.yellow, path);
   for (const path of buckets.merge) line("merge", pc.cyan, path, "non-destructive JSON merge");
   for (const c of buckets.protected) {
-    const reason = c.ownership === "managed-drift" ? "edited since generated" : "not Keel-managed";
+    const reason = c.ownership === "managed-drift" ? "edited since generated" : "not Lockstep-managed";
     line("protect", pc.magenta, c.path, reason);
   }
 
@@ -174,7 +174,7 @@ export async function upgradeCommand(opts: {
   await ctx.manifest.apply();
   const now = new Date().toISOString();
   await ctx.manifest.record("upgrade", now);
-  await ctx.manifest.recordLedger(KEEL_VERSION, "upgrade", now);
+  await ctx.manifest.recordLedger(LOCKSTEP_VERSION, "upgrade", now);
 
-  p.outro(pc.green(`Upgraded ${fromVersion} → ${KEEL_VERSION}: ${willWrite} file(s) written.`));
+  p.outro(pc.green(`Upgraded ${fromVersion} → ${LOCKSTEP_VERSION}: ${willWrite} file(s) written.`));
 }

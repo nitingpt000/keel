@@ -1,4 +1,4 @@
-import type { EmitContext } from "@keel/core";
+import type { EmitContext } from "@lockstep/core";
 
 export interface ScaffoldFile {
   path: string;
@@ -16,7 +16,7 @@ const APP_DIR = "apps/web";
  */
 export function renderScaffold(ctx: EmitContext): ScaffoldFile[] {
   const { config } = ctx;
-  const name = config.name ?? "keel-app";
+  const name = config.name ?? "lockstep-app";
   const budget = config.standards.bundleBudget[APP_DIR] ?? "180kb";
 
   const files: ScaffoldFile[] = [];
@@ -41,8 +41,8 @@ export function renderScaffold(ctx: EmitContext): ScaffoldFile[] {
           lint: "turbo run lint",
           typecheck: "turbo run typecheck",
           // Self-contained so it works right after `pnpm install`, before the
-          // keel CLI is installed. Install keel (`npm i -g keel`) for the full
-          // `keel check` (adds secret scanning), `keel doctor`, and generators.
+          // lockstep CLI is installed. Install lockstep (`npm i -g lockstep`) for the full
+          // `lockstep check` (adds secret scanning), `lockstep doctor`, and generators.
           check: "pnpm run lint && pnpm run typecheck && pnpm run test",
         },
         devDependencies: {
@@ -117,7 +117,7 @@ export function renderScaffold(ctx: EmitContext): ScaffoldFile[] {
     "README.md",
     `# ${name}
 
-Scaffolded by [Keel](https://example.com/keel). Standards, CI gates, and the AI
+Scaffolded by [Lockstep](https://example.com/lockstep). Standards, CI gates, and the AI
 assistant's guardrails all derive from \`fe.config.ts\`.
 
 ## Quick start
@@ -127,8 +127,8 @@ pnpm dev        # http://localhost:5173
 pnpm check      # run the local gates (lint, types, tests)
 \`\`\`
 
-Install the Keel CLI (\`npm i -g keel\`) for the full workflow — \`keel check\`
-(adds secret scanning), \`keel doctor\`, \`keel g component\`, and \`keel upgrade\`.
+Install the Lockstep CLI (\`npm i -g lockstep\`) for the full workflow — \`lockstep check\`
+(adds secret scanning), \`lockstep doctor\`, \`lockstep g component\`, and \`lockstep upgrade\`.
 
 ## What's wired
 - **App:** ${config.framework} (bundle budget ${budget}).
@@ -266,7 +266,7 @@ export function App() {
   return (
     <main>
       <h1>${name}</h1>
-      <p>Scaffolded by Keel. API base: {env.VITE_API_BASE_URL}</p>
+      <p>Scaffolded by Lockstep. API base: {env.VITE_API_BASE_URL}</p>
     </main>
   );
 }
@@ -342,12 +342,12 @@ export async function apiGet<T>(path: string): Promise<T> {
 /** Emit the fe.config.ts that reproduces the current resolved choices. */
 function renderFeConfig(ctx: EmitContext): string {
   const c = ctx.config;
-  return `import { defineConfig } from "@keel/core";
+  return `import { defineConfig } from "@lockstep/core";
 
-// The single source of truth. Change a rule here and re-run \`keel ai claude\`
-// + \`keel ci github\` so gates and AI guardrails stay in lockstep.
+// The single source of truth. Change a rule here and re-run \`lockstep ai claude\`
+// + \`lockstep ci github\` so gates and AI guardrails stay in lockstep.
 export default defineConfig({
-  name: ${JSON.stringify(c.name ?? "keel-app")},
+  name: ${JSON.stringify(c.name ?? "lockstep-app")},
   framework: ${JSON.stringify(c.framework)},
   monorepo: { tool: ${JSON.stringify(c.monorepo.tool)} },
   standards: {

@@ -1,7 +1,7 @@
 # Examples
 
-Browse real, working output of `keel create`. Each example is committed in full
-(source only — build artifacts and the local `.keel/` ledger are gitignored) and
+Browse real, working output of `lockstep create`. Each example is committed in full
+(source only — build artifacts and the local `.lockstep/` ledger are gitignored) and
 is **verified in CI two ways** (see [`.github/workflows/examples.yml`](../.github/workflows/examples.yml)):
 
 1. **gate** — each example is installed and run through its full gate suite
@@ -14,8 +14,8 @@ is **verified in CI two ways** (see [`.github/workflows/examples.yml`](../.githu
 
 | Example | AI adapter | Create command |
 | --- | --- | --- |
-| [`vite-react-claude`](./vite-react-claude) | Claude Code (`CLAUDE.md` + `.claude/`) | `npm create keel@latest my-app -- --ai claude` |
-| [`vite-react-cursor`](./vite-react-cursor) | Cursor (`.cursor/rules/*.mdc`) | `npm create keel@latest my-app -- --ai cursor` |
+| [`vite-react-claude`](./vite-react-claude) | Claude Code (`CLAUDE.md` + `.claude/`) | `npm create lockstep@latest my-app -- --ai claude` |
+| [`vite-react-cursor`](./vite-react-cursor) | Cursor (`.cursor/rules/*.mdc`) | `npm create lockstep@latest my-app -- --ai cursor` |
 
 Both are the same Vite + React 19 + Turborepo monorepo; only `ai.assistant` in
 `fe.config.ts` differs. Each ships:

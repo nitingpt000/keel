@@ -1,6 +1,6 @@
 import { Command } from "commander";
 import pc from "picocolors";
-import { KEEL_VERSION } from "@keel/core";
+import { LOCKSTEP_VERSION } from "@lockstep/core";
 import { createCommand } from "./commands/create.js";
 import { addCommand } from "./commands/add.js";
 import { upgradeCommand } from "./commands/upgrade.js";
@@ -14,14 +14,14 @@ import { guardSecretReadCommand, fmtCommand } from "./commands/hooks.js";
 
 export { createCommand };
 
-/** Build the full `keel` command tree. Exported so wrappers (e.g. `create-keel`) reuse it verbatim. */
+/** Build the full `lockstep` command tree. Exported so wrappers (e.g. `create-lockstep`) reuse it verbatim. */
 export function buildProgram(): Command {
   const program = new Command();
 
   program
-    .name("keel")
+    .name("lockstep")
     .description("Enterprise Frontend Lifecycle CLI — one policy drives CI gates and AI guardrails.")
-    .version(KEEL_VERSION, "-v, --version");
+    .version(LOCKSTEP_VERSION, "-v, --version");
 
   program
     .command("create")
@@ -45,7 +45,7 @@ export function buildProgram(): Command {
 
   program
     .command("upgrade")
-    .description("Re-emit Keel-managed artifacts with the current version; protects your edits")
+    .description("Re-emit Lockstep-managed artifacts with the current version; protects your edits")
     .option("--dry-run", "preview the upgrade plan without writing")
     .option("--yes", "apply without the confirmation prompt")
     .option("--force", "overwrite drifted/user-owned files too")
@@ -112,7 +112,7 @@ export function buildProgram(): Command {
 /**
  * Run the CLI. With no args, parses `process.argv`. Pass an explicit token list
  * (e.g. `["create", "my-app", "--yes"]`) to invoke a subcommand programmatically
- * — this is how `create-keel` forwards to `keel create`.
+ * — this is how `create-lockstep` forwards to `lockstep create`.
  */
 export async function run(argv?: string[]): Promise<void> {
   const program = buildProgram();

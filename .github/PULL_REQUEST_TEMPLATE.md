@@ -1,4 +1,4 @@
-<!-- Thanks for contributing to Keel! Please fill this out. -->
+<!-- Thanks for contributing to Lockstep! Please fill this out. -->
 
 ## What & why
 

@@ -1,4 +1,4 @@
-import { type EmitContext, type Emitter } from "@keel/core";
+import { type EmitContext, type Emitter } from "@lockstep/core";
 import { renderScaffold } from "./scaffold.js";
 import {
   renderContributing,
@@ -11,7 +11,7 @@ export { renderScaffold, renderContributing, renderSecurityMd, renderEnvExample,
 
 /**
  * Governance docs (§5.7) — regenerated from the policy set, so they're safe to
- * re-emit on `keel upgrade` when policies change. Kept separate from the base
+ * re-emit on `lockstep upgrade` when policies change. Kept separate from the base
  * scaffold, which also writes one-time app source that upgrade must not touch.
  */
 export const governanceEmitter: Emitter = {
@@ -26,7 +26,7 @@ export const governanceEmitter: Emitter = {
   },
 };
 
-/** Base scaffold + governance emitter (§5.1, §5.7). Used by `keel create`. */
+/** Base scaffold + governance emitter (§5.1, §5.7). Used by `lockstep create`. */
 export const scaffoldEmitter: Emitter = {
   name: "blueprints",
   async emit(ctx: EmitContext) {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { resolveConfig, ChangeManifest, GENERATED_BY, type EmitContext } from "@keel/core";
+import { resolveConfig, ChangeManifest, GENERATED_BY, type EmitContext } from "@lockstep/core";
 import { claudeEmitter } from "./index.js";
 
 function ctx(overrides = {}): EmitContext {
@@ -32,7 +32,7 @@ describe("claudeEmitter", () => {
     const c = ctx();
     await claudeEmitter.emit(c);
     const settings = c.manifest.planned.find((p) => p.path === ".claude/settings.json")?.contents ?? "";
-    expect(settings).toContain("keel guard-secret-read");
+    expect(settings).toContain("lockstep guard-secret-read");
     expect(JSON.parse(settings).hooks.PreToolUse[0].matcher).toBe("Read");
   });
 

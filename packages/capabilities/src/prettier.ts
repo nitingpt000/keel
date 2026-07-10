@@ -2,7 +2,7 @@ import { VERSIONS, type Capability } from "./types.js";
 
 export const prettierCapability: Capability = {
   name: "prettier",
-  description: "Prettier config, ignore file, format scripts, and deps (also powers `keel fmt`).",
+  description: "Prettier config, ignore file, format scripts, and deps (also powers `lockstep fmt`).",
   async apply(ctx) {
     await ctx.manifest.write(
       ".prettierrc.json",

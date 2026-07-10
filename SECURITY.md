@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Keel is pre-1.0 and under active development. Security fixes are applied to the
+Lockstep is pre-1.0 and under active development. Security fixes are applied to the
 latest released minor version. Until 1.0, only the most recent release line is
 supported.
 
@@ -17,7 +17,7 @@ supported.
 
 Instead, use GitHub's private vulnerability reporting:
 
-1. Go to the [Security tab](https://github.com/nitingpt000/keel/security) of the repository.
+1. Go to the [Security tab](https://github.com/nitingpt000/lockstep/security) of the repository.
 2. Click **"Report a vulnerability"** and provide details.
 
 Please include:
@@ -31,14 +31,14 @@ on a fix and coordinate disclosure once a patch is available.
 
 ## Scope
 
-Keel generates configuration and scaffolding (CI workflows, lint rules, AI
+Lockstep generates configuration and scaffolding (CI workflows, lint rules, AI
 guardrails, deploy pipelines). Security-relevant reports include, but are not
 limited to:
 
 - Generated output that leaks secrets or weakens a security gate.
 - Command execution or path-traversal issues in the CLI.
-- Supply-chain concerns in Keel's own dependencies.
+- Supply-chain concerns in Lockstep's own dependencies.
 
-Keel treats hardcoded secrets, missing secret-scanning gates, and non-OIDC deploy
+Lockstep treats hardcoded secrets, missing secret-scanning gates, and non-OIDC deploy
 credentials as first-class problems — reports that undermine those guarantees are
 especially welcome.

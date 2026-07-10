@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { isSecretFile } from "../secrets.js";
 
 /**
- * `keel guard-secret-read` — the PreToolUse backstop (§7.6). Claude Code passes
+ * `lockstep guard-secret-read` — the PreToolUse backstop (§7.6). Claude Code passes
  * the hook a JSON payload on stdin; if the file being read matches the secret
  * denylist we exit non-zero to block the read, so secrets never enter context.
  */
@@ -29,8 +29,8 @@ export async function guardSecretReadCommand(): Promise<void> {
 }
 
 /**
- * `keel fmt` — the PostToolUse formatter hook. Runs Prettier if the repo has it
- * (added by `keel add prettier`); otherwise exits cleanly so the hook never
+ * `lockstep fmt` — the PostToolUse formatter hook. Runs Prettier if the repo has it
+ * (added by `lockstep add prettier`); otherwise exits cleanly so the hook never
  * blocks. Best-effort: a formatter error must not break the harness.
  */
 export async function fmtCommand(_opts: { staged?: boolean }): Promise<void> {

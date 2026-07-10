@@ -1,10 +1,10 @@
 ---
-description: Respect module boundaries: `features/*` may not import from `apps/*`, and packages may not import app code.
-globs: **/*.{ts,tsx}
+description: "Respect module boundaries: `features/*` may not import from `apps/*`, and packages may not import app code."
+globs: "**/*.{ts,tsx}"
 alwaysApply: false
 ---
 
-> generated-by: keel — kept in lockstep with CI gates. Edit `fe.config.ts` and re-run `keel ai cursor` rather than editing this file by hand.
+> generated-by: lockstep — kept in lockstep with CI gates. Edit `fe.config.ts` and re-run `lockstep ai cursor` rather than editing this file by hand.
 
 # respect-module-boundaries (error)
 
@@ -12,4 +12,4 @@ Respect module boundaries: `features/*` may not import from `apps/*`, and packag
 
 **Why:** Prevents cyclic, un-shippable coupling as the monorepo grows.
 
-Enforced by ESLint + CI (ESLint: `boundaries/element-types`). Code that violates this rule will be rejected by `keel check`.
+Enforced by ESLint + CI (ESLint: `boundaries/element-types`). Code that violates this rule will be rejected by `lockstep check`.

@@ -1,5 +1,5 @@
 import pc from "picocolors";
-import { KEEL_VERSION, type ChangeManifest } from "@keel/core";
+import { LOCKSTEP_VERSION, type ChangeManifest } from "@lockstep/core";
 
 const KIND_STYLE: Record<string, (s: string) => string> = {
   create: pc.green,
@@ -11,7 +11,7 @@ const KIND_STYLE: Record<string, (s: string) => string> = {
 /**
  * Preview or apply a manifest. In dry-run mode it prints the planned changes
  * and touches nothing; otherwise it applies atomically and records the manifest
- * for `keel upgrade` diffing (§4.2). Returns nothing; throws on write error.
+ * for `lockstep upgrade` diffing (§4.2). Returns nothing; throws on write error.
  */
 export async function applyManifest(
   manifest: ChangeManifest,
@@ -41,5 +41,5 @@ export async function applyManifest(
   }
   await manifest.apply();
   await manifest.record(opts.command, opts.now);
-  await manifest.recordLedger(KEEL_VERSION, opts.command, opts.now);
+  await manifest.recordLedger(LOCKSTEP_VERSION, opts.command, opts.now);
 }

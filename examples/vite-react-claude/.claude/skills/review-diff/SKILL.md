@@ -10,5 +10,5 @@ allowed-tools: Read, Grep, Glob, Bash
 
 ## Instructions
 Review by severity (critical → nit). Check correctness, the repo's policy rules,
-missing tests, and accessibility on changed components. Then run `keel check`
+missing tests, and accessibility on changed components. Then run `lockstep check`
 and report anything it flags. Do not modify files — report findings only.

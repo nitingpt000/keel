@@ -1,14 +1,14 @@
-# Capabilities (`keel add`)
+# Capabilities (`lockstep add`)
 
 Capabilities are opt-in modifiers that wire a tool into your repo, configured
 from your policy set. They patch `package.json` non-destructively (deep JSON
 merge) so they never clobber your existing config.
 
 ```bash
-keel add eslint prettier changesets lefthook
+lockstep add eslint prettier changesets lefthook
 ```
 
-`keel create` applies ESLint, Prettier, and Changesets by default.
+`lockstep create` applies ESLint, Prettier, and Changesets by default.
 
 ## Available capabilities
 
@@ -37,6 +37,6 @@ Adds a `lefthook.yml` git-hooks manager config so gates can run on commit/push.
 ## How it stays safe
 
 Every capability writes through the [change manifest](/guide/concepts#the-change-manifest)
-and records its files in the [ledger](/guide/upgrades). Running `keel upgrade`
+and records its files in the [ledger](/guide/upgrades). Running `lockstep upgrade`
 later re-emits the config for capabilities you already have, while protecting any
-file you've hand-edited. Use `--dry-run` on any `keel add` to preview first.
+file you've hand-edited. Use `--dry-run` on any `lockstep add` to preview first.

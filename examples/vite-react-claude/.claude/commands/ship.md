@@ -4,7 +4,7 @@ allowed-tools: Bash, Read
 ---
 Run the release preflight and stop before any push:
 
-!`keel check`
+!`lockstep check`
 
 Confirm commits follow Conventional Commits, summarize the changelog that would
 be produced, and wait for my confirmation. Never bypass CI.

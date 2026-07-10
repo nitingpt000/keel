@@ -43,7 +43,7 @@ jobs:
           node-version: 20
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Dogfood the supply-chain gate Keel emits for scaffolded repos.
+      # Dogfood the supply-chain gate Lockstep emits for scaffolded repos.
       - name: Generate CycloneDX SBOM
         run: pnpm dlx @cyclonedx/cdxgen@11 --type pnpm --spec-version 1.6 --output sbom.cdx.json
       - name: Upload SBOM

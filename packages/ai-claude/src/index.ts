@@ -1,4 +1,4 @@
-import { withHeader, type EmitContext, type Emitter } from "@keel/core";
+import { withHeader, type EmitContext, type Emitter } from "@lockstep/core";
 import { renderClaudeMd } from "./claudeMd.js";
 import { renderSkills } from "./skills.js";
 import { renderSubagents } from "./subagents.js";

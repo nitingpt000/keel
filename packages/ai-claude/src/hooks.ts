@@ -1,4 +1,4 @@
-import type { EmitContext } from "@keel/core";
+import type { EmitContext } from "@lockstep/core";
 
 /**
  * `.claude/settings.json` hooks (§7.6). Enforcement lives in the harness, not
@@ -11,17 +11,17 @@ export function renderSettingsJson(_ctx: EmitContext): string {
       PostToolUse: [
         {
           matcher: "Write|Edit",
-          hooks: [{ type: "command", command: "keel fmt --staged", timeout: 30 }],
+          hooks: [{ type: "command", command: "lockstep fmt --staged", timeout: 30 }],
         },
       ],
       PreToolUse: [
         {
           matcher: "Read",
-          hooks: [{ type: "command", command: "keel guard-secret-read", timeout: 5 }],
+          hooks: [{ type: "command", command: "lockstep guard-secret-read", timeout: 5 }],
         },
       ],
       SubagentStop: [
-        { hooks: [{ type: "command", command: "keel check --quiet" }] },
+        { hooks: [{ type: "command", command: "lockstep check --quiet" }] },
       ],
     },
   };

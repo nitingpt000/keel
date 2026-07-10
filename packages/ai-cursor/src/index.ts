@@ -1,4 +1,4 @@
-import type { EmitContext, Emitter } from "@keel/core";
+import type { EmitContext, Emitter } from "@lockstep/core";
 import { renderRules } from "./rules.js";
 
 export { renderRules };

@@ -1,7 +1,7 @@
 # CI & security gates
 
 ```bash
-keel ci github
+lockstep ci github
 ```
 
 emits a reusable-workflow chain under `.github/workflows/`, all parameterized by
@@ -25,9 +25,9 @@ come from `standards.coverage`.
 
 Secrets are a first-class concern:
 
-- **`keel check`** runs an in-process secret scan (a real gate — exit 1 on a hit).
+- **`lockstep check`** runs an in-process secret scan (a real gate — exit 1 on a hit).
 - The CI **gitleaks** gate blocks merges on leaked credentials.
-- The emitted Claude **`PreToolUse` hook** (`keel guard-secret-read`)
+- The emitted Claude **`PreToolUse` hook** (`lockstep guard-secret-read`)
   deterministically blocks the assistant from reading `.env`/key files.
 - Only **`.env.example`** (names, no values) is tracked; `.env` is git-ignored.
 - The `no-secret-values-in-code` policy makes hardcoded secrets a lint error.
@@ -43,13 +43,13 @@ artifact. The generator is provider-neutral, so it ports to other CI providers.
 With `deploy.auth: "oidc"` (the default), the deploy workflow uses federated,
 short-lived credentials via `aws-actions/configure-aws-credentials` — there is no
 `AWS_ACCESS_KEY_ID` secret. Environment promotion (dev → staging → prod) runs
-through the manual approval gate. If you explicitly request `static-keys`, Keel
+through the manual approval gate. If you explicitly request `static-keys`, Lockstep
 still emits a working path but with a loud warning.
 
 ## Auditing
 
 ```bash
-keel doctor
+lockstep doctor
 ```
 
 scores the repo 0–100 across dimensions (standards, security, CI, AI readiness,

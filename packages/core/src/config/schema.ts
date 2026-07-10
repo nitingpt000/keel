@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * The Keel config schema — the single source of truth (§6 of the spec).
+ * The Lockstep config schema — the single source of truth (§6 of the spec).
  *
  * One resolved config drives: scaffold blueprints, CI quality gates, deploy
  * pipelines, and AI-assistant guardrails. Every downstream emitter reads from

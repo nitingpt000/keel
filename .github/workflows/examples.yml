@@ -41,7 +41,7 @@ jobs:
           pnpm test
 
   drift:
-    name: "drift: examples match keel create"
+    name: "drift: examples match lockstep create"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -62,4 +62,4 @@ jobs:
             git diff --cached --stat -- examples/
             exit 1
           fi
-          echo "examples/ is in sync with keel create output."
+          echo "examples/ is in sync with lockstep create output."

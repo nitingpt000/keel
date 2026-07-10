@@ -3,20 +3,20 @@
 
 # CLI reference
 
-The `keel` binary. This page is generated from the live command tree, so it always matches the installed version.
+The `lockstep` binary. This page is generated from the live command tree, so it always matches the installed version.
 
 ```bash
-keel <command> [options]
-keel --version   # print the version
-keel --help      # list commands
+lockstep <command> [options]
+lockstep --version   # print the version
+lockstep --help      # list commands
 ```
 
-## keel create
+## lockstep create
 
 Scaffold a new app or monorepo
 
 ```bash
-keel create [name] [options]
+lockstep create [name] [options]
 ```
 
 | Argument | Required | Description |
@@ -33,12 +33,12 @@ keel create [name] [options]
 | `--yes` | non-interactive; accept defaults for every prompt |
 | `--dry-run` | preview changes without writing |
 
-## keel add
+## lockstep add
 
 Add a capability to an existing repo (eslint, prettier, changesets, lefthook)
 
 ```bash
-keel add [capabilities] [options]
+lockstep add [capabilities] [options]
 ```
 
 | Argument | Required | Description |
@@ -49,12 +49,12 @@ keel add [capabilities] [options]
 | --- | --- |
 | `--dry-run` | preview changes without writing |
 
-## keel upgrade
+## lockstep upgrade
 
-Re-emit Keel-managed artifacts with the current version; protects your edits
+Re-emit Lockstep-managed artifacts with the current version; protects your edits
 
 ```bash
-keel upgrade [options]
+lockstep upgrade [options]
 ```
 
 | Option | Description |
@@ -63,24 +63,24 @@ keel upgrade [options]
 | `--yes` | apply without the confirmation prompt |
 | `--force` | overwrite drifted/user-owned files too |
 
-## keel release
+## lockstep release
 
 Release preflight (secret scan + pending changesets). Publishing runs in CI.
 
 ```bash
-keel release [options]
+lockstep release [options]
 ```
 
 | Option | Description |
 | --- | --- |
 | `--new` | record a new changeset (opens the Changesets prompt) |
 
-## keel ai
+## lockstep ai
 
 (Re)generate AI-assistant config from the resolved policy set
 
 ```bash
-keel ai <tool> [options]
+lockstep ai <tool> [options]
 ```
 
 | Argument | Required | Description |
@@ -91,12 +91,12 @@ keel ai <tool> [options]
 | --- | --- |
 | `--dry-run` | preview changes without writing |
 
-## keel ci
+## lockstep ci
 
 (Re)generate CI workflows
 
 ```bash
-keel ci <provider> [options]
+lockstep ci <provider> [options]
 ```
 
 | Argument | Required | Description |
@@ -107,12 +107,12 @@ keel ci <provider> [options]
 | --- | --- |
 | `--dry-run` | preview changes without writing |
 
-## keel check
+## lockstep check
 
 Run all local gates (secrets, lint, types, test)
 
 ```bash
-keel check [options]
+lockstep check [options]
 ```
 
 | Option | Description |
@@ -120,24 +120,24 @@ keel check [options]
 | `--quiet` | suppress success output (used by hooks) |
 | `--only <gate>` | run a single gate: secrets \| lint \| typecheck \| test \| coverage |
 
-## keel doctor
+## lockstep doctor
 
 Audit the repo against standards → scorecard + fixes
 
 ```bash
-keel doctor [options]
+lockstep doctor [options]
 ```
 
 | Option | Description |
 | --- | --- |
 | `--fix` | auto-apply available fixes (v0.2) |
 
-## keel generate
+## lockstep generate
 
 Generate code (component)
 
 ```bash
-keel generate <kind> [name] [feature] [options]
+lockstep generate <kind> [name] [feature] [options]
 ```
 
 **Alias:** `g`

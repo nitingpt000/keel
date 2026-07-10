@@ -5,7 +5,7 @@ assistant's guardrails, and documented here. All three are generated from
 `fe.config.ts` — change a rule once, it propagates everywhere.
 
 ## Before you push
-Run `keel check` locally. CI runs the exact same gates, so a green local check
+Run `lockstep check` locally. CI runs the exact same gates, so a green local check
 means a green pipeline.
 
 ## The rules

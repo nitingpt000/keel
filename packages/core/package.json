@@ -1,7 +1,7 @@
 {
-  "name": "@keel/core",
+  "name": "@lockstep/core",
   "version": "0.1.0",
-  "description": "Keel core: config resolution, plugin host, change-manifest engine, emitter primitives.",
+  "description": "Lockstep core: config resolution, plugin host, change-manifest engine, emitter primitives.",
   "type": "module",
   "exports": {
     ".": {
@@ -32,17 +32,17 @@
   },
   "license": "Apache-2.0",
   "author": "nitingpt000",
-  "homepage": "https://github.com/nitingpt000/keel#readme",
+  "homepage": "https://github.com/nitingpt000/lockstep#readme",
   "bugs": {
-    "url": "https://github.com/nitingpt000/keel/issues"
+    "url": "https://github.com/nitingpt000/lockstep/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nitingpt000/keel.git",
+    "url": "git+https://github.com/nitingpt000/lockstep.git",
     "directory": "packages/core"
   },
   "keywords": [
-    "keel",
+    "lockstep",
     "frontend",
     "cli",
     "devtools",

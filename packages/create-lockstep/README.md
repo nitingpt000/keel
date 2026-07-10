@@ -1,27 +1,27 @@
-# create-keel
+# create-lockstep
 
-Scaffold a new [Keel](https://github.com/nitingpt000/keel) app in one command.
+Scaffold a new [Lockstep](https://github.com/nitingpt000/lockstep) app in one command.
 
 ```bash
 # npm
-npm create keel@latest my-app
+npm create lockstep@latest my-app
 
 # pnpm
-pnpm create keel my-app
+pnpm create lockstep my-app
 
 # yarn
-yarn create keel my-app
+yarn create lockstep my-app
 
 # bun
-bun create keel my-app
+bun create lockstep my-app
 ```
 
-This is a thin wrapper around `keel create` — it forwards every argument and
+This is a thin wrapper around `lockstep create` — it forwards every argument and
 flag to the same scaffolding flow. Run it with no name for the interactive
 prompts, or pass flags to go non-interactive:
 
 ```bash
-npm create keel@latest my-app -- --framework vite-react --ai cursor --yes
+npm create lockstep@latest my-app -- --framework vite-react --ai cursor --yes
 ```
 
 | Flag | Values |
@@ -39,12 +39,12 @@ After scaffolding:
 cd my-app
 pnpm install
 pnpm dev
-keel check   # run every local gate (same as CI)
+lockstep check   # run every local gate (same as CI)
 ```
 
-See the [Keel README](https://github.com/nitingpt000/keel#readme) for what gets
+See the [Lockstep README](https://github.com/nitingpt000/lockstep#readme) for what gets
 generated and how one `fe.config.ts` drives CI gates and AI guardrails together.
 
 ## License
 
-[Apache-2.0](https://github.com/nitingpt000/keel/blob/main/LICENSE)
+[Apache-2.0](https://github.com/nitingpt000/lockstep/blob/main/LICENSE)

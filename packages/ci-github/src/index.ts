@@ -1,4 +1,4 @@
-import { withHeader, type EmitContext, type Emitter } from "@keel/core";
+import { withHeader, type EmitContext, type Emitter } from "@lockstep/core";
 import { qualityGatesYml, pullRequestYml, releaseYml, deployYml } from "./workflows.js";
 
 export { qualityGatesYml, pullRequestYml, releaseYml, deployYml };

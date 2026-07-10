@@ -8,7 +8,7 @@ export interface SecretFinding {
 }
 
 /** Files/dirs we never descend into or scan. */
-const IGNORE_DIRS = new Set(["node_modules", ".git", "dist", ".turbo", "coverage", ".keel"]);
+const IGNORE_DIRS = new Set(["node_modules", ".git", "dist", ".turbo", "coverage", ".lockstep"]);
 const SCAN_EXT = new Set([".ts", ".tsx", ".js", ".jsx", ".json", ".yml", ".yaml", ".env", ".sh"]);
 
 /** High-signal secret patterns. Kept conservative to avoid false positives. */

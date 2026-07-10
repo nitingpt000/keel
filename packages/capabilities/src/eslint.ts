@@ -1,4 +1,4 @@
-import { effectivePolicies, type EmitContext, type PolicyRule } from "@keel/core";
+import { effectivePolicies, type EmitContext, type PolicyRule } from "@lockstep/core";
 import { VERSIONS, type Capability } from "./types.js";
 
 const sev = (s: PolicyRule["severity"]): string => (s === "off" ? "off" : s === "warn" ? "warn" : "error");
@@ -78,8 +78,8 @@ function renderEslintConfig(ctx: EmitContext): string {
 
   const policyBlocks = renderPolicyBlocks(ctx);
 
-  return `// generated-by: keel — derived from the policy set in fe.config.ts.
-// Edit policies in fe.config.ts and re-run \`keel add eslint\`, don't hand-edit.
+  return `// generated-by: lockstep — derived from the policy set in fe.config.ts.
+// Edit policies in fe.config.ts and re-run \`lockstep add eslint\`, don't hand-edit.
 ${imports}
 
 export default tseslint.config(

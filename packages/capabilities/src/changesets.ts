@@ -3,7 +3,7 @@ import { VERSIONS, type Capability } from "./types.js";
 /**
  * Changesets release wiring (§5.4, §9). Config + release scripts that the
  * generated `release.yml` already calls (`changeset version` / `publish`). The
- * `cut-release` skill drives the human flow; `keel release` runs the preflight.
+ * `cut-release` skill drives the human flow; `lockstep release` runs the preflight.
  */
 export const changesetsCapability: Capability = {
   name: "changesets",
@@ -30,7 +30,7 @@ export const changesetsCapability: Capability = {
     );
     await ctx.manifest.write(
       ".changeset/README.md",
-      `# Changesets\n\nThis folder holds pending release notes. Add one with \`pnpm changeset\`\n(or \`keel release --new\`). CI turns accumulated changesets into a version bump\nand changelog on merge to \`main\`.\n`,
+      `# Changesets\n\nThis folder holds pending release notes. Add one with \`pnpm changeset\`\n(or \`lockstep release --new\`). CI turns accumulated changesets into a version bump\nand changelog on merge to \`main\`.\n`,
       "changesets readme",
     );
     await ctx.manifest.mergeJson(

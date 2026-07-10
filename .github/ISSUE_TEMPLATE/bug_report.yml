@@ -1,5 +1,5 @@
 name: Bug report
-description: Report something that isn't working as expected in Keel
+description: Report something that isn't working as expected in Lockstep
 labels: ["bug", "triage"]
 body:
   - type: markdown
@@ -12,7 +12,7 @@ body:
     attributes:
       label: What happened?
       description: A clear description of the bug and what you expected instead.
-      placeholder: When I run `keel …`, I expected … but got …
+      placeholder: When I run `lockstep …`, I expected … but got …
     validations:
       required: true
   - type: textarea
@@ -21,17 +21,17 @@ body:
       label: Steps to reproduce
       description: The exact commands and, if relevant, the `fe.config.ts` you used.
       placeholder: |
-        1. `keel create demo --yes`
-        2. `keel check`
+        1. `lockstep create demo --yes`
+        2. `lockstep check`
         3. …
       render: shell
     validations:
       required: true
   - type: input
-    id: keel-version
+    id: lockstep-version
     attributes:
-      label: Keel version
-      description: Output of `keel --version`.
+      label: Lockstep version
+      description: Output of `lockstep --version`.
       placeholder: "0.x.y"
     validations:
       required: true

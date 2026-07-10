@@ -1,8 +1,8 @@
 {
-  "name": "keel-monorepo",
+  "name": "lockstep-monorepo",
   "version": "0.1.0",
   "private": true,
-  "description": "Keel — Enterprise Frontend Lifecycle CLI",
+  "description": "Lockstep — Enterprise Frontend Lifecycle CLI",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -14,10 +14,10 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "lint": "turbo run lint",
-    "keel": "node packages/cli/dist/index.js",
-    "docs:dev": "pnpm --filter @keel/docs docs:dev",
-    "docs:build": "pnpm --filter @keel/docs docs:build",
-    "docs:gen": "pnpm --filter @keel/docs docs:gen",
+    "lockstep": "node packages/cli/dist/index.js",
+    "docs:dev": "pnpm --filter @lockstep/docs docs:dev",
+    "docs:build": "pnpm --filter @lockstep/docs docs:build",
+    "docs:gen": "pnpm --filter @lockstep/docs docs:gen",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "turbo run build && changeset publish",
@@ -35,16 +35,16 @@
   },
   "license": "Apache-2.0",
   "author": "nitingpt000",
-  "homepage": "https://github.com/nitingpt000/keel#readme",
+  "homepage": "https://github.com/nitingpt000/lockstep#readme",
   "bugs": {
-    "url": "https://github.com/nitingpt000/keel/issues"
+    "url": "https://github.com/nitingpt000/lockstep/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nitingpt000/keel.git"
+    "url": "git+https://github.com/nitingpt000/lockstep.git"
   },
   "keywords": [
-    "keel",
+    "lockstep",
     "frontend",
     "cli",
     "devtools",

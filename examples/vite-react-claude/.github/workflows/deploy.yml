@@ -1,4 +1,4 @@
-# generated-by: keel@0.1.0 — edits may be overwritten by `keel upgrade`
+# generated-by: lockstep@0.1.0 — edits may be overwritten by `lockstep upgrade`
 name: deploy
 
 on:

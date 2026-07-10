@@ -6,7 +6,7 @@ body:
     id: problem
     attributes:
       label: Problem / motivation
-      description: What are you trying to do, and where does Keel fall short today?
+      description: What are you trying to do, and where does Lockstep fall short today?
     validations:
       required: true
   - type: textarea
@@ -14,8 +14,8 @@ body:
     attributes:
       label: Proposed solution
       description: |
-        What would you like Keel to do? If it involves generated output, note how it
-        should stay derived from `fe.config.ts` (Keel's single-source-of-truth principle).
+        What would you like Lockstep to do? If it involves generated output, note how it
+        should stay derived from `fe.config.ts` (Lockstep's single-source-of-truth principle).
     validations:
       required: true
   - type: textarea

@@ -1,19 +1,19 @@
 import { defineConfig } from "vitepress";
 
-const REPO = "https://github.com/nitingpt000/keel";
+const REPO = "https://github.com/nitingpt000/lockstep";
 
 export default defineConfig({
-  title: "Keel",
+  title: "Lockstep",
   description:
     "One policy definition drives your CI gates and your AI assistant's guardrails — so the assistant can't write code the pipeline then rejects.",
   lang: "en-US",
-  // GitHub Pages is served under /keel/. Change if deploying to a custom domain.
-  base: "/keel/",
+  // GitHub Pages is served under /lockstep/. Change if deploying to a custom domain.
+  base: "/lockstep/",
   cleanUrls: true,
   lastUpdated: true,
   head: [
     ["meta", { name: "theme-color", content: "#3c8772" }],
-    ["meta", { property: "og:title", content: "Keel — Enterprise Frontend Lifecycle CLI" }],
+    ["meta", { property: "og:title", content: "Lockstep — Enterprise Frontend Lifecycle CLI" }],
     [
       "meta",
       {
@@ -39,7 +39,7 @@ export default defineConfig({
         {
           text: "Introduction",
           items: [
-            { text: "What is Keel?", link: "/guide/what-is-keel" },
+            { text: "What is Lockstep?", link: "/guide/what-is-lockstep" },
             { text: "Getting Started", link: "/guide/getting-started" },
             { text: "Core Concepts", link: "/guide/concepts" },
           ],
@@ -49,7 +49,7 @@ export default defineConfig({
           items: [
             { text: "AI adapters (Claude & Cursor)", link: "/guide/ai-adapters" },
             { text: "CI & security gates", link: "/guide/ci-and-security" },
-            { text: "Capabilities (keel add)", link: "/guide/capabilities" },
+            { text: "Capabilities (lockstep add)", link: "/guide/capabilities" },
             { text: "Safe upgrades", link: "/guide/upgrades" },
           ],
         },

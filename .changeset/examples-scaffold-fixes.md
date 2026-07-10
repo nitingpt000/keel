@@ -1,5 +1,5 @@
 ---
-"@keel/blueprints": patch
+"@lockstep/blueprints": patch
 ---
 
 Fix two scaffold bugs surfaced by CI-testing generated apps:

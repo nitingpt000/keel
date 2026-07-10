@@ -1,4 +1,4 @@
-import type { EmitContext } from "@keel/core";
+import type { EmitContext } from "@lockstep/core";
 
 /**
  * Reusable quality-gates workflow (§5.4). Called by pull-request and release.
