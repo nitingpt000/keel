@@ -95,6 +95,8 @@ export async function createCommand(nameArg: string | undefined, opts: CreateOpt
     const entries = await fs.readdir(targetDir);
     if (entries.length > 0 && !opts.dryRun) {
       p.cancel(`Directory ${pc.yellow(name)} already exists and is not empty.`);
+      // Non-zero exit so CI/automation (`keel create x && next`) sees the refusal.
+      process.exitCode = 1;
       return;
     }
   } catch {
