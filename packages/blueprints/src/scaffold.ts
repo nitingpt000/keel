@@ -57,7 +57,7 @@ export function renderScaffold(ctx: EmitContext): ScaffoldFile[] {
 
   add(
     "pnpm-workspace.yaml",
-    `packages:\n  - "apps/*"\n  - "packages/*"\n\n# Approve native build scripts up front so CI installs are non-interactive.\nonlyBuiltDependencies:\n  - esbuild\n`,
+    `packages:\n  - "apps/*"\n  - "packages/*"\n\n# Pre-approve native build scripts (pnpm 11 allowBuilds) so installs are\n# non-interactive. esbuild backs Vite; unrs-resolver backs the TypeScript import\n# resolver used by the module-boundaries lint rule.\nallowBuilds:\n  esbuild: true\n  unrs-resolver: true\n`,
   );
 
   add(
@@ -155,7 +155,9 @@ Install the Keel CLI (\`npm i -g keel\`) for the full workflow — \`keel check\
         type: "module",
         scripts: {
           dev: "vite",
-          build: "tsc -b && vite build",
+          // Type-check with --noEmit (Vite/esbuild does the bundling). Using
+          // `tsc -b` here would emit .js next to sources and pollute src/.
+          build: "tsc --noEmit && vite build",
           preview: "vite preview",
           test: "vitest run",
           typecheck: "tsc --noEmit",
