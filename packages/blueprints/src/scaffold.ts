@@ -40,7 +40,10 @@ export function renderScaffold(ctx: EmitContext): ScaffoldFile[] {
           test: "turbo run test",
           lint: "turbo run lint",
           typecheck: "turbo run typecheck",
-          check: "keel check",
+          // Self-contained so it works right after `pnpm install`, before the
+          // keel CLI is installed. Install keel (`npm i -g keel`) for the full
+          // `keel check` (adds secret scanning), `keel doctor`, and generators.
+          check: "pnpm run lint && pnpm run typecheck && pnpm run test",
         },
         devDependencies: {
           turbo: "^2.3.3",
@@ -54,7 +57,7 @@ export function renderScaffold(ctx: EmitContext): ScaffoldFile[] {
 
   add(
     "pnpm-workspace.yaml",
-    `packages:\n  - "apps/*"\n  - "packages/*"\n\n# Approve native build scripts up front so CI installs are non-interactive.\nonlyBuiltDependencies:\n  - esbuild\n`,
+    `packages:\n  - "apps/*"\n  - "packages/*"\n\n# Pre-approve native build scripts (pnpm 11 allowBuilds) so installs are\n# non-interactive. esbuild backs Vite; unrs-resolver backs the TypeScript import\n# resolver used by the module-boundaries lint rule.\nallowBuilds:\n  esbuild: true\n  unrs-resolver: true\n`,
   );
 
   add(
@@ -121,8 +124,11 @@ assistant's guardrails all derive from \`fe.config.ts\`.
 \`\`\`bash
 pnpm install
 pnpm dev        # http://localhost:5173
-keel check      # run every local gate (same as CI)
+pnpm check      # run the local gates (lint, types, tests)
 \`\`\`
+
+Install the Keel CLI (\`npm i -g keel\`) for the full workflow — \`keel check\`
+(adds secret scanning), \`keel doctor\`, \`keel g component\`, and \`keel upgrade\`.
 
 ## What's wired
 - **App:** ${config.framework} (bundle budget ${budget}).
@@ -149,7 +155,9 @@ keel check      # run every local gate (same as CI)
         type: "module",
         scripts: {
           dev: "vite",
-          build: "tsc -b && vite build",
+          // Type-check with --noEmit (Vite/esbuild does the bundling). Using
+          // `tsc -b` here would emit .js next to sources and pollute src/.
+          build: "tsc --noEmit && vite build",
           preview: "vite preview",
           test: "vitest run",
           typecheck: "tsc --noEmit",

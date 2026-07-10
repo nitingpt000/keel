@@ -14,6 +14,8 @@ demo/
 # VitePress build artifacts
 docs/.vitepress/cache/
 docs/.vitepress/dist/
+# Example apps are generated and gate-tested fresh in CI, never committed.
+examples/*/
 
 # keel-generated app artifacts — this monorepo is not self-managed by keel, so
 # CLAUDE.md / .claude/ / .keel/ emitted at the root are not tracked. (Remove
