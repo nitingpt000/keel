@@ -1,0 +1,60 @@
+name: Examples
+
+# Generates each example fresh with the built CLI and runs its full gate suite,
+# so `keel create` output can never silently rot. This is the anti-drift proof
+# that scaffolded apps install and pass their own gates.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: examples-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  example:
+    name: "example: --ai ${{ matrix.ai }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ai: [claude, cursor]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      # Build the CLI (and its workspace deps) so we can scaffold with it.
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      # Scaffold the example OUTSIDE the repo so it's a standalone workspace.
+      - name: Scaffold example (keel create --ai ${{ matrix.ai }})
+        working-directory: ${{ runner.temp }}
+        run: node "$GITHUB_WORKSPACE/packages/cli/dist/index.js" create "example-${{ matrix.ai }}" --ai "${{ matrix.ai }}" --yes
+
+      # Install and run the exact gates a real consumer runs.
+      - name: Install & gate the generated app
+        working-directory: ${{ runner.temp }}/example-${{ matrix.ai }}
+        run: |
+          pnpm install --no-frozen-lockfile
+          pnpm build
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+
+      # Assert the right AI adapter was emitted.
+      - name: Assert AI guardrails
+        working-directory: ${{ runner.temp }}/example-${{ matrix.ai }}
+        run: |
+          if [ "${{ matrix.ai }}" = "claude" ]; then
+            test -f CLAUDE.md && test -d .claude/skills
+          else
+            test -f .cursor/rules/project-standards.mdc && test -f .cursor/rules/policy-no-fetch-in-components.mdc
+          fi
