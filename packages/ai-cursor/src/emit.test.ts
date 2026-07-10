@@ -33,8 +33,20 @@ describe("cursorEmitter", () => {
 
     const fetchRule = find(".cursor/rules/policy-no-fetch-in-components.mdc");
     expect(fetchRule).toContain("alwaysApply: false");
-    // no-fetch-in-components is scoped to .tsx via its policy globs.
-    expect(fetchRule).toContain("globs: **/*.tsx");
+    // no-fetch-in-components is scoped to .tsx via its policy globs; quoted so the
+    // leading `**/` is valid YAML rather than an alias.
+    expect(fetchRule).toContain('globs: "**/*.tsx"');
+  });
+
+  it("emits valid YAML frontmatter (quoted description + globs)", async () => {
+    const c = ctx();
+    await cursorEmitter.emit(c);
+    const find = (p: string) => c.manifest.planned.find((x) => x.path === p)?.contents ?? "";
+    // respect-module-boundaries' statement contains ": " — must be quoted, not raw.
+    const boundary = find(".cursor/rules/policy-respect-module-boundaries.mdc");
+    const front = boundary.split("---")[1] ?? "";
+    expect(front).toMatch(/description: ".*Respect module boundaries: .*"/);
+    expect(front).not.toMatch(/description: [^"]*Respect module boundaries: /);
   });
 
   it("derives coverage thresholds and deploy auth from config", async () => {

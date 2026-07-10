@@ -5,7 +5,9 @@
 # not just exit codes. Run from anywhere; needs the CLI built (pnpm build).
 set -uo pipefail
 
-KEEL_REPO="C:/Users/nitin/Documents/hyperemblem/keel"
+# Repo root derived from this script's location (scripts/qa-e2e.sh) so it runs
+# from any clone or CI, not just one machine.
+KEEL_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KEEL="$KEEL_REPO/packages/cli/dist/index.js"
 WORK="${TMPDIR:-/tmp}/keel-qa-run"
 APP="$WORK/keel-qa-app"

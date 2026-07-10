@@ -1,8 +1,25 @@
+import { readFileSync } from "node:fs";
 import type { ResolvedConfig } from "./config/schema.js";
 import { ChangeManifest } from "./manifest.js";
 
-/** Version stamped into every generated artifact header (§10). */
-export const KEEL_VERSION = "0.1.0";
+/**
+ * Version stamped into every generated artifact header (§10) and reported by
+ * `keel --version`. Read from this package's own package.json so a Changesets
+ * version bump propagates automatically — no hardcoded constant to forget.
+ * `../package.json` resolves the same whether running from `src/` (dev/tests) or
+ * `dist/` (built/published), since both sit one level under the package root.
+ */
+function readKeelVersion(): string {
+  try {
+    const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    if (typeof pkg.version === "string") return pkg.version;
+  } catch {
+    /* fall through */
+  }
+  return "0.0.0";
+}
+
+export const KEEL_VERSION = readKeelVersion();
 export const GENERATED_BY = `keel@${KEEL_VERSION}`;
 
 /**

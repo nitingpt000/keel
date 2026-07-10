@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest a new command, capability, adapter, or improvement
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What are you trying to do, and where does Keel fall short today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: |
+        What would you like Keel to do? If it involves generated output, note how it
+        should stay derived from `fe.config.ts` (Keel's single-source-of-truth principle).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches or workarounds you've thought about.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI command
+        - Config / policy schema
+        - CI provider adapter
+        - AI adapter (Claude / Cursor / other)
+        - Scaffold / blueprint
+        - Capability (eslint/prettier/changesets/…)
+        - Docs
+        - Other
+    validations:
+      required: true
