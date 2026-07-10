@@ -1,8 +1,9 @@
 name: Examples
 
-# Generates each example fresh with the built CLI and runs its full gate suite,
-# so `keel create` output can never silently rot. This is the anti-drift proof
-# that scaffolded apps install and pass their own gates.
+# Two guarantees for the committed example apps in examples/:
+#   1. gate  — each committed example installs and passes its full gate suite.
+#   2. drift — regenerating from the current CLI produces no diff, so the
+#              committed snapshots can never fall out of sync with the scaffold.
 
 on:
   push:
@@ -15,13 +16,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  example:
-    name: "example: --ai ${{ matrix.ai }}"
+  gate:
+    name: "gate: ${{ matrix.example }}"
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        ai: [claude, cursor]
+        example: [vite-react-claude, vite-react-cursor]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -29,19 +30,9 @@ jobs:
         with:
           node-version: 20
           cache: pnpm
-
-      # Build the CLI (and its workspace deps) so we can scaffold with it.
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-
-      # Scaffold the example OUTSIDE the repo so it's a standalone workspace.
-      - name: Scaffold example (keel create --ai ${{ matrix.ai }})
-        working-directory: ${{ runner.temp }}
-        run: node "$GITHUB_WORKSPACE/packages/cli/dist/index.js" create "example-${{ matrix.ai }}" --ai "${{ matrix.ai }}" --yes
-
-      # Install and run the exact gates a real consumer runs.
-      - name: Install & gate the generated app
-        working-directory: ${{ runner.temp }}/example-${{ matrix.ai }}
+      # Install and run the exact gates a real consumer runs on the committed app.
+      - name: Install & gate the committed example
+        working-directory: examples/${{ matrix.example }}
         run: |
           pnpm install --no-frozen-lockfile
           pnpm build
@@ -49,12 +40,26 @@ jobs:
           pnpm typecheck
           pnpm test
 
-      # Assert the right AI adapter was emitted.
-      - name: Assert AI guardrails
-        working-directory: ${{ runner.temp }}/example-${{ matrix.ai }}
+  drift:
+    name: "drift: examples match keel create"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build # build the CLI so gen-examples can scaffold
+      - name: Regenerate examples from the current scaffold
+        run: bash scripts/gen-examples.sh
+      - name: Fail if committed examples are stale
         run: |
-          if [ "${{ matrix.ai }}" = "claude" ]; then
-            test -f CLAUDE.md && test -d .claude/skills
-          else
-            test -f .cursor/rules/project-standards.mdc && test -f .cursor/rules/policy-no-fetch-in-components.mdc
+          git add -A examples/
+          if ! git diff --cached --quiet -- examples/; then
+            echo "::error::examples/ is out of sync with the current scaffold. Run 'pnpm build && bash scripts/gen-examples.sh' and commit."
+            git diff --cached --stat -- examples/
+            exit 1
           fi
+          echo "examples/ is in sync with keel create output."

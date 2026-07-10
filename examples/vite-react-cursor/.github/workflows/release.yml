@@ -1,0 +1,38 @@
+# generated-by: keel@0.1.0 — edits may be overwritten by `keel upgrade`
+name: release
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  quality-gates:
+    uses: ./.github/workflows/quality-gates.yml
+
+  release:
+    needs: quality-gates
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Version & publish (Changesets)
+        run: pnpm changeset version && pnpm changeset publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  deploy-production:
+    needs: release
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      id-token: write
+      contents: read
+    with:
+      environment: production

@@ -1,0 +1,42 @@
+# generated-by: keel@0.1.0 — edits may be overwritten by `keel upgrade`
+name: quality-gates
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        required: false
+        type: string
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Coverage thresholds enforced here match CLAUDE.md: statements >= 80%, branches >= 75%.
+      - name: Lint, type-check, test, build (affected only)
+        run: pnpm turbo run lint typecheck test build --filter='...[origin/main]'
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate CycloneDX SBOM
+        run: pnpm dlx @cyclonedx/cdxgen@11 --type pnpm --spec-version 1.6 --output sbom.cdx.json
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom.cdx.json
+          if-no-files-found: error

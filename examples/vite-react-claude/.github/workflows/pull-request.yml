@@ -1,0 +1,21 @@
+# generated-by: keel@0.1.0 — edits may be overwritten by `keel upgrade`
+name: pull-request
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-gates:
+    uses: ./.github/workflows/quality-gates.yml
+
+  preview:
+    needs: quality-gates
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      id-token: write   # OIDC — no long-lived cloud keys
+      contents: read
+      pull-requests: write
+    with:
+      environment: preview
+      pr: ${{ github.event.number }}

@@ -1,0 +1,15 @@
+---
+description: Every component ships with a colocated `*.test.tsx` and `*.stories.tsx`, and is exported from its feature barrel.
+globs: **/*.tsx
+alwaysApply: false
+---
+
+> generated-by: keel — kept in lockstep with CI gates. Edit `fe.config.ts` and re-run `keel ai cursor` rather than editing this file by hand.
+
+# colocate-tests-and-stories (warn)
+
+Every component ships with a colocated `*.test.tsx` and `*.stories.tsx`, and is exported from its feature barrel.
+
+**Why:** Keeps coverage and the component catalog in lockstep with the code.
+
+Enforced by ESLint + CI. Code that violates this rule will be rejected by `keel check`.

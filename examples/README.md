@@ -1,67 +1,40 @@
 # Examples
 
-These examples are **generated fresh and gate-tested in CI** on every push
-(see [`.github/workflows/examples.yml`](../.github/workflows/examples.yml)), so
-they can never drift from what `keel create` actually produces. Each one is
-scaffolded, installed, and put through the full gate suite — `build`, `lint`,
-`typecheck`, and `test` — exactly as a real consumer would run them.
+Browse real, working output of `keel create`. Each example is committed in full
+(source only — build artifacts and the local `.keel/` ledger are gitignored) and
+is **verified in CI two ways** (see [`.github/workflows/examples.yml`](../.github/workflows/examples.yml)):
 
-Generated app trees aren't committed (they're large and derivable); the
-interesting, stable part is the **input config**. Generate any example yourself:
+1. **gate** — each example is installed and run through its full gate suite
+   (`build` · `lint` · `typecheck` · `test`), exactly as a consumer would.
+2. **drift** — the examples are regenerated from the current CLI and compared;
+   any divergence fails CI, so these snapshots can never fall out of sync with the
+   scaffold.
 
-## `vite-react-claude`
+## The examples
 
-A Vite + React monorepo with **Claude Code** guardrails (`CLAUDE.md`, skills,
-subagents, hooks).
+| Example | AI adapter | Create command |
+| --- | --- | --- |
+| [`vite-react-claude`](./vite-react-claude) | Claude Code (`CLAUDE.md` + `.claude/`) | `npm create keel@latest my-app -- --ai claude` |
+| [`vite-react-cursor`](./vite-react-cursor) | Cursor (`.cursor/rules/*.mdc`) | `npm create keel@latest my-app -- --ai cursor` |
 
-```bash
-npm create keel@latest my-app -- --ai claude --yes
-```
+Both are the same Vite + React 19 + Turborepo monorepo; only `ai.assistant` in
+`fe.config.ts` differs. Each ships:
 
-```ts
-// fe.config.ts
-import { defineConfig } from "@keel/core";
+- a typed env (Zod) and typed API client,
+- a policy-driven `eslint.config.js` (`no-fetch-in-components`,
+  `respect-module-boundaries` fire as real errors),
+- the reusable CI workflow chain (quality gates → PR/release → OIDC deploy) with a
+  gitleaks gate and a CycloneDX SBOM,
+- the AI guardrails for the selected adapter — all derived from `fe.config.ts`.
 
-export default defineConfig({
-  name: "vite-react-claude",
-  framework: "vite-react",
-  monorepo: { tool: "turbo" },
-  standards: { coverage: { statements: 80, branches: 75 }, bundleBudget: { "apps/web": "180kb" } },
-  ci: { provider: "github" },
-  deploy: { target: "s3-cloudfront", auth: "oidc" },
-  ai: { assistant: "claude" },
-  security: { secretScan: "gitleaks", sbom: "cyclonedx" },
-});
-```
+## Regenerating
 
-Produces `.claude/` (skills, subagents, hooks) + `CLAUDE.md`, all derived from the
-policy set.
-
-## `vite-react-cursor`
-
-The same scaffold with **Cursor** guardrails (`.cursor/rules/*.mdc`) instead.
+The examples are generated, never hand-edited. After changing the scaffold:
 
 ```bash
-npm create keel@latest my-app -- --ai cursor --yes
+pnpm build
+bash scripts/gen-examples.sh
+git add examples/ && git commit
 ```
 
-Only `ai.assistant` differs:
-
-```ts
-  ai: { assistant: "cursor" },
-```
-
-Produces `.cursor/rules/` (`project-standards.mdc`, `secret-safety.mdc`,
-`secure-coding.mdc`, and one scoped `policy-<id>.mdc` per policy) — each mirroring
-the ESLint rule and CI gate the same policy generates.
-
-## What every example proves
-
-- `keel create` output **installs cleanly** with the portable
-  `onlyBuiltDependencies` allowlist (esbuild + unrs-resolver).
-- The generated `eslint.config.js` enforces the policy set — `no-fetch-in-components`
-  and `respect-module-boundaries` fire as real lint errors.
-- The colocated tests pass and coverage thresholds hold.
-- `pnpm build` type-checks and bundles without polluting `src/`.
-
-See the [docs](https://nitingpt000.github.io/keel/) for the full walkthrough.
+CI's **drift** check enforces that this was done.
